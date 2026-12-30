@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדמה מוליכי גלים מישוריים — PEC ולוח דיאלקטרי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d19; --bg2:#0b1424; --card:#0f1a2e; --card2:#13213a; --line:#1f3050;
+  --txt:#dbe6f7; --mut:#8fa3c2; --acc:#5ee0ff; --acc2:#ff7ad9;
+  --E:#4aa3ff; --H:#ff9b3d; --ok:#4ade80; --warn:#fbbf24; --bad:#fb7185;
+  --font:'Heebo','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#10213f 0%,var(--bg) 55%);color:var(--txt);
+  font-family:var(--font);font-size:14px;line-height:1.55;min-height:100%}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;padding:18px;max-width:1700px;margin:0 auto}
+@media (max-width:980px){.app{grid-template-columns:1fr}}
+.sidebar{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:16px;
+  align-self:start;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+@media (max-width:980px){.sidebar{position:static;max-height:none}}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#6b7cff);display:grid;place-items:center;
+  color:#04101f;font-weight:700;font-size:18px;box-shadow:0 0 18px #5ee0ff55}
+.brand h1{font-size:16px;margin:0;line-height:1.25}
+.brand small{color:var(--mut);display:block;font-weight:300}
+.sec{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}
+.sec h3{margin:0 0 8px;font-size:12px;letter-spacing:.04em;color:var(--mut);font-weight:500}
+.seg{display:flex;background:#08111f;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;direction:ltr}
+.seg.rtl{direction:rtl}
+.seg button{flex:1;position:relative;background:transparent;border:0;color:var(--mut);padding:7px 6px;border-radius:8px;cursor:pointer;
+  font:inherit;font-weight:500;transition:.15s}
+.seg button:hover{color:var(--txt);background:#12203a}
+.seg button.on{background:linear-gradient(135deg,#15406a,#1d5f9a);color:#fff;box-shadow:0 0 12px #3aa0ff40}
+.seg button.disabled,.seg button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.seg button.disabled:hover{background:transparent;color:var(--mut)}
+.tip{display:none;position:absolute;z-index:20;bottom:calc(100% + 8px);right:50%;transform:translateX(50%);width:250px;background:#1b2b4a;
+  color:var(--txt);border:1px solid #35527f;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:400;text-align:right;
+  text-decoration:none;line-height:1.5;box-shadow:0 10px 30px #000a;direction:rtl}
+.seg button.disabled:hover .tip,.seg button.disabled.showtip .tip{display:block}
+.slider{margin:10px 0}
+.slider .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.slider label{color:var(--txt);font-weight:500}
+.slider output{font-family:ui-monospace,Consolas,monospace;color:var(--acc);direction:ltr;unicode-bidi:isolate}
+.slider.off{opacity:.35;pointer-events:none}
+input[type=range]{width:100%;direction:ltr;accent-color:var(--acc);height:22px;background:transparent}
+.btn{background:linear-gradient(135deg,#17406b,#1e6aa8);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:500;
+  box-shadow:0 0 14px #3aa0ff30}
+.btn:hover{filter:brightness(1.15)}
+.rowflex{display:flex;gap:10px;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer;user-select:none}
+.chk input{accent-color:var(--acc);width:16px;height:16px}
+select{width:100%;background:#08111f;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;font:inherit}
+.hint{color:var(--mut);font-size:12px;margin-top:6px}
+main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:500;letter-spacing:.03em}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.topbar .ttl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.topbar .big{font-size:26px;font-weight:700;direction:ltr;unicode-bidi:isolate;color:#fff}
+.topbar .sub{color:var(--mut)}
+.badge{padding:3px 11px;border-radius:99px;font-size:12px;font-weight:500;border:1px solid}
+.badge.ok{color:var(--ok);border-color:#4ade8066;background:#4ade8014}
+.badge.warn{color:var(--warn);border-color:#fbbf2466;background:#fbbf2414}
+.badge.bad{color:var(--bad);border-color:#fb718566;background:#fb718514}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.stagewrap{position:relative;width:100%;aspect-ratio:2.05/1;min-height:340px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#050a14;
+  cursor:crosshair;touch-action:none}
+.stagewrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stagewrap.split{aspect-ratio:1.25/1;min-height:560px}
+.plate-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}
+.plate-row .seg{width:132px;flex:none}
+.plate-lab{font-weight:500}
+.seg button.on.pmc{background:linear-gradient(135deg,#6b4a12,#b07a1c);box-shadow:0 0 12px #e0a93e50}
+.btn.toggle{width:100%;background:#08111f;border:1px solid var(--line);box-shadow:none;color:var(--mut)}
+.btn.toggle.on{background:linear-gradient(135deg,#15406a,#1d5f9a);color:#fff;border-color:transparent;box-shadow:0 0 12px #3aa0ff40}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media (max-width:1250px){.grid2{grid-template-columns:1fr}}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.tile{background:#0a1426;border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-height:72px}
+.tile .l{color:var(--mut);font-size:11.5px}
+.tile .v{font-size:17px;font-weight:600;color:#fff;direction:ltr;text-align:right;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace}
+.tile .s{color:var(--mut);font-size:11px;direction:rtl;text-align:right;unicode-bidi:plaintext}
+.tile.hl .v{color:var(--acc)}
+.dispwrap{position:relative;width:100%;aspect-ratio:1.45/1;min-height:250px}
+.dispwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;color:var(--mut);font-size:12px}
+.chips i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+#explain h4{margin:0 0 8px;font-size:17px;color:#fff}
+#explain p{margin:8px 0;color:#c8d6ee}
+#explain .box{border-inline-start:3px solid var(--acc);background:#0a1a30;padding:8px 12px;border-radius:8px;margin:10px 0}
+#explain .box.warn{border-color:var(--warn);background:#2a2208}
+#explain .box.bad{border-color:var(--bad);background:#2a0d14}
+.math{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-style:italic;direction:ltr;unicode-bidi:isolate;
+  color:#ffe9b0;white-space:nowrap;font-size:1.06em}
+.math b{font-style:normal}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+table.cmp th,table.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+table.cmp th{color:var(--mut);font-weight:500}
+table.cmp thead th{color:#fff}
+table.cmp[data-active=pec] .pec,table.cmp[data-active=diel] .diel{background:#12305a55}
+table.cmp[data-active=pec] thead .pec,table.cmp[data-active=diel] thead .diel{box-shadow:inset 0 -2px 0 var(--acc)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#1b2b4a;border:1px solid #35527f;border-radius:12px;
+  padding:10px 16px;max-width:min(520px,92vw);opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 40px #000b}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{color:var(--mut);font-size:12px;text-align:center;padding:4px 0 14px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===================== Sidebar: control panel ===================== -->
+<aside class="sidebar" aria-label="לוח בקרה">
+  <div class="brand">
+    <div class="logo">λ</div>
+    <h1>מדמה מוליכי גלים מישוריים<small>גלים והתפשטות — TEM · TE · TM</small></h1>
+  </div>
+
+  <div class="sec">
+    <h3>סוג מוליך הגלים</h3>
+    <div class="seg rtl" id="segType">
+      <button data-v="pec" class="on">לוחות מקבילים</button>
+      <button data-v="diel">לוח דיאלקטרי</button>
+    </div>
+  </div>
+
+  <div class="sec" id="secPlates">
+    <h3>תנאי שפה בלוחות</h3>
+    <div class="plate-row"><span class="plate-lab">לוח עליון <span class="math">x = d</span></span>
+      <div class="seg" id="segBT"><button data-v="pec" class="on">PEC</button><button data-v="pmc" class="pmc">PMC</button></div></div>
+    <div class="plate-row"><span class="plate-lab">לוח תחתון <span class="math">x = 0</span></span>
+      <div class="seg" id="segBB"><button data-v="pec" class="on">PEC</button><button data-v="pmc" class="pmc">PMC</button></div></div>
+    <div class="hint" id="plateHint"></div>
+  </div>
+
+  <div class="sec">
+    <h3>אופן</h3>
+    <div class="seg" id="segMode">
+      <button data-v="TEM">TEM<span class="tip"></span></button>
+      <button data-v="TE" class="on">TE</button>
+      <button data-v="TM">TM</button>
+    </div>
+    <h3 style="margin-top:10px">אינדקס אופן m <span id="mNote" style="font-weight:300"></span></h3>
+    <div class="seg" id="segM">
+      <button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button>
+    </div>
+    <div class="hint" id="modeHint"></div>
+  </div>
+
+  <div class="sec">
+    <h3>פרמטרים</h3>
+    <div class="slider"><div class="row"><label for="sf">תדר f</label><output id="of"></output></div>
+      <input type="range" id="sf" min="1" max="80" step="0.1"></div>
+    <div class="slider"><div class="row"><label for="sn1">מקדם שבירה n<sub>1</sub> (ליבה / בין הלוחות)</label><output id="on1"></output></div>
+      <input type="range" id="sn1" min="1" max="3.5" step="0.01"></div>
+    <div class="slider" id="wrapN2"><div class="row"><label for="sn2">מקדם שבירה n<sub>2</sub> (מעטה)</label><output id="on2"></output></div>
+      <input type="range" id="sn2" min="1" max="3.4" step="0.01"></div>
+    <div class="slider"><div class="row"><label for="sd">עובי d</label><output id="od"></output></div>
+      <input type="range" id="sd" min="2" max="30" step="0.1"></div>
+  </div>
+
+  <div class="sec">
+    <h3>אנימציה</h3>
+    <div class="rowflex"><button class="btn" id="btnPlay">⏸ השהה</button>
+      <div class="slider" style="flex:1;margin:0"><div class="row"><label for="sspd">מהירות</label><output id="ospd"></output></div>
+      <input type="range" id="sspd" min="0" max="3" step="0.05"></div></div>
+    <div class="hint">רווח (Space) — הפעלה/השהיה. לחיצה על המפה קובעת את חתך ה־z.</div>
+  </div>
+
+  <div class="sec">
+    <h3>תצוגה</h3>
+    <div class="seg rtl" id="segView"><button data-v="2d" class="on">מפת חום 2D</button><button data-v="3d">משטח 3D</button></div>
+    <button class="btn toggle" id="btnSplit" style="margin-top:10px" aria-pressed="false">השוואה: TE מול TM</button>
+    <div style="margin-top:10px"><select id="selQ" aria-label="גודל מוצג">
+      <option value="primary">שדה ראשי (עם סימן)</option>
+      <option value="long">רכיב אורכי (H<sub>z</sub> / E<sub>z</sub>)</option>
+      <option value="energy">צפיפות אנרגיה חשמלית רגעית |E|²</option>
+    </select></div>
+    <label class="chk"><input type="checkbox" id="ovProfile" checked> פרופיל חתך (גל עומד ב־x)</label>
+    <label class="chk"><input type="checkbox" id="ovVec"> וקטורי E (כחול) ו־H (כתום)</label>
+    <label class="chk"><input type="checkbox" id="ovRays" checked> פירוק לגלים מישוריים / קרניים</label>
+  </div>
+</aside>
+
+<!-- ===================== Main area ===================== -->
+<main>
+  <div class="card">
+    <div class="topbar" style="margin-bottom:10px">
+      <div class="ttl"><span class="big" id="tTitle">TE₁</span><span class="sub" id="tSub"></span></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="legend" id="tShown"></span><span class="badge ok" id="tBadge">מתפשט</span></div>
+    </div>
+    <div class="stagewrap" id="stageWrap"><canvas id="cv"></canvas></div>
+    <div class="legend" style="margin-top:10px">
+      <span><i style="background:var(--E)"></i>שדה חשמלי E</span>
+      <span><i style="background:var(--H)"></i>שדה מגנטי H</span>
+      <span>⊙ / ⊗ — רכיב y החוצה את המסך (החוצה / נכנס)</span>
+      <span>התפשטות: ‎+z (ימינה)‎</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>מדדים פיזיקליים בזמן אמת</h2>
+      <div class="metrics" id="metrics"></div>
+    </div>
+    <div class="card">
+      <h2>עקומת נפיצה ‎f (ω) מול β</h2>
+      <div class="dispwrap"><canvas id="cvD"></canvas></div>
+      <div class="chips" id="dispChips"></div>
+    </div>
+  </div>
+
+  <div class="card" id="explain"></div>
+
+  <div class="card">
+    <h2>השוואה: לוחות מקבילים (PEC / PMC) מול לוח דיאלקטרי</h2>
+    <table class="cmp" id="cmp" data-active="pec">
+      <thead><tr><th></th><th class="pec">לוחות מקבילים</th><th class="diel">לוח דיאלקטרי סימטרי</th></tr></thead>
+      <tbody>
+        <tr><th>אופנים</th><td class="pec" id="cmpModes"></td><td class="diel"><span class="math">TE<sub>m</sub>, TM<sub>m</sub></span> בלבד — אין TEM</td></tr>
+        <tr><th>מנגנון הנחיה</th><td class="pec" id="cmpMech"></td><td class="diel">החזרה כוללת פנימית: <span class="math">θ<sub>i</sub> &gt; θ<sub>c</sub></span></td></tr>
+        <tr><th>תנאי שפה</th><td class="pec" id="cmpBC"></td><td class="diel">רציפות <span class="math">E<sub>tan</sub>, H<sub>tan</sub></span> בגבול ליבה–מעטה</td></tr>
+        <tr><th>דואליות PEC ↔ PMC</th><td class="pec" id="cmpDual"></td><td class="diel">אין תנאי PEC/PMC — שני המדיומים דיאלקטריים</td></tr>
+        <tr><th>שדה מחוץ ללוחות / במעטה</th><td class="pec">אפס (אין חדירה)</td><td class="diel">זנב מתפוגג <span class="math">e<sup>−α|x|</sup></span></td></tr>
+        <tr><th>פרופיל רוחבי</th><td class="pec" id="cmpProfile"></td><td class="diel"><span class="math">cos / sin (κx)</span> בליבה</td></tr>
+        <tr><th><span class="math">k<sub>x</sub></span></th><td class="pec" id="cmpKx"></td><td class="diel">מפתרון משוואה טרנסצנדנטית; <span class="math">κ² + α² = (n₁² − n₂²)k₀²</span></td></tr>
+        <tr><th><span class="math">β</span></th><td class="pec"><span class="math">√((n₁k₀)² − k<sub>x</sub>²)</span></td><td class="diel"><span class="math">n₂k₀ &lt; β &lt; n₁k₀</span></td></tr>
+        <tr><th>תדר קטעון</th><td class="pec" id="cmpFc"></td><td class="diel"><span class="math">f<sub>c</sub> = (m−1)c / (2d√(n₁²−n₂²))</span>; אופן בסיסי ללא קטעון</td></tr>
+        <tr><th>מתחת לקטעון</th><td class="pec">מתפוגג לאורך z (β מדומה)</td><td class="diel">האופן אינו מונחה — מקרין אל המעטה</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">מדומה בעזרת ‎Re{ Field · e<sup>jωt</sup> }‎ · יחידות: mm, GHz, rad/mm · מדיום לא־מגנטי (μ = μ₀)</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+ *  1. CONSTANTS & HELPERS
+ *  Units: length [mm], frequency [GHz], wavenumbers [rad/mm].
+ * ===================================================================== */
+const C_MM_GHZ = 299.792458;          // c expressed in mm·GHz
+const C_MS = 299792458;               // c [m/s]
+const ETA0 = 376.730313668;           // free-space impedance [Ω]
+const TWO_PI = 2 * Math.PI;
+const DEG = 180 / Math.PI;
+const FONT = "'Heebo','Segoe UI',system-ui,Arial,sans-serif";
+const $ = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const fx = (x, d = 3) => Number.isFinite(x) ? x.toFixed(d) : '∞';
+const M = s => `<span class="math">${s}</span>`;           // inline math span (LTR, serif)
+
+/* =====================================================================
+ *  2. PHYSICS
+ * ===================================================================== */
+
+/**
+ * Symmetric dielectric slab: solve the transcendental dispersion equation for
+ * mode order N = m-1 (N zeros inside the core).
+ *   u = κ d/2, w = α d/2, u² + w² = V²
+ *   even N : u tan u = p w      (TE: p = 1,  TM: p = (n1/n2)²)
+ *   odd  N : -u cot u = p w
+ * Written in pole-free form and solved by bisection on u ∈ (Nπ/2, min((N+1)π/2, V)).
+ * Returns {u, w} or null if the mode is below cutoff (V <= Nπ/2).
+ */
+function solveSlab(N, V, p) {
+  const lo0 = N * Math.PI / 2;
+  if (V <= lo0) return null;
+  const hi0 = Math.min((N + 1) * Math.PI / 2, V);
+  const even = N % 2 === 0;
+  const g = u => {
+    const w = Math.sqrt(Math.max(V * V - u * u, 0));
+    return even ? u * Math.sin(u) - p * w * Math.cos(u)
+                : u * Math.cos(u) + p * w * Math.sin(u);
+  };
+  let lo = lo0, hi = hi0, glo = g(lo);
+  for (let i = 0; i < 70; i++) {
+    const mid = 0.5 * (lo + hi), gm = g(mid);
+    if (gm * glo > 0) { lo = mid; glo = gm; } else hi = mid;
+  }
+  const u = 0.5 * (lo + hi);
+  return { u, w: Math.sqrt(Math.max(V * V - u * u, 0)) };
+}
+
+/* ---- Parallel-plate boundary conditions (bcB = plate at x=0, bcT = plate at x=d; 'pec' | 'pmc') ---- */
+const isHybrid = c => c.bcB !== c.bcT;
+/** Transverse wavenumber: mπ/d for equal plates, (m-1/2)π/d for a PEC–PMC pair. */
+const plateKx = (c, m) => (m - (isHybrid(c) ? 0.5 : 0)) * Math.PI / c.d;
+/** Does the scalar profile ψ (E_y for TE, H_y for TM) vanish (Dirichlet) at a plate of the given kind?
+ *  TE: E_y = E_tan → zero on PEC.   TM: H_y = H_tan → zero on PMC.  Otherwise ψ' = 0 (Neumann). */
+const psiZeroAt = (mode, bc) => mode === 'TE' ? bc === 'pec' : bc === 'pmc';
+/** PMC–PMC TEM is the electromagnetic dual of the PEC–PEC one: E_y and H_x instead of E_x and H_y. */
+const isDualTEM = c => c.type === 'pec' && c.mode === 'TEM' && c.bcB === 'pmc' && c.bcT === 'pmc';
+
+/**
+ * Mode properties at frequency f [GHz] for configuration cfg.
+ * state: 'guided' | 'evanescent' (PEC below cutoff) | 'leaky' (slab below cutoff)
+ */
+function modeAt(cfg, f) {
+  const { type, mode, m, n1, n2, d } = cfg;
+  const k0 = TWO_PI * f / C_MM_GHZ;
+  const r = { f, k0, state: 'guided', beta: 0, kx: 0, kappa: 0, alpha: 0, gamma: 0, fc: 0, V: null, thetaC: null, u: 0, w: 0 };
+  if (type === 'pec') {
+    const k = k0 * n1;
+    if (mode === 'TEM') { r.beta = k; r.kx = 0; r.fc = 0; }
+    else {
+      r.kx = plateKx(cfg, m);
+      r.fc = r.kx * C_MM_GHZ / (TWO_PI * n1);
+      if (k > r.kx) r.beta = Math.sqrt(k * k - r.kx * r.kx);
+      else { r.state = 'evanescent'; r.gamma = Math.sqrt(r.kx * r.kx - k * k); }
+    }
+  } else {
+    const NA = Math.sqrt(Math.max(n1 * n1 - n2 * n2, 1e-9));
+    const V = k0 * d / 2 * NA, N = m - 1;
+    const p = mode === 'TE' ? 1 : (n1 / n2) * (n1 / n2);
+    r.V = V; r.NA = NA; r.fc = N * C_MM_GHZ / (2 * d * NA); r.thetaC = Math.asin(n2 / n1) * DEG;
+    const sol = solveSlab(N, V, p);
+    if (sol) {
+      r.u = sol.u; r.w = sol.w;
+      r.kappa = 2 * sol.u / d; r.alpha = 2 * sol.w / d; r.kx = r.kappa;
+      r.beta = Math.sqrt(Math.max(k0 * k0 * n1 * n1 - r.kappa * r.kappa, 0));
+    } else {
+      // Not guided: qualitative picture only (field leaks into cladding and decays along z).
+      r.state = 'leaky';
+      const deficit = N * Math.PI / 2 - V;
+      r.u = V; r.w = 0.35;
+      r.kappa = 2 * V / d; r.kx = r.kappa; r.alpha = 0.7 / d;
+      r.beta = k0 * n2;
+      r.gamma = (0.25 + 0.8 * deficit) * 2 / d;
+    }
+  }
+  r.cosT = clamp(r.beta / (k0 * n1), 0, 1);
+  r.theta = Math.acos(r.cosT) * DEG;          // ray angle w.r.t. the z axis
+  r.neff = r.beta / k0;
+  return r;
+}
+
+/** Group velocity / c. Analytic for PEC, numerical derivative dk0/dβ for the slab. */
+function groupVel(cfg, r) {
+  if (r.state !== 'guided') return 0;
+  if (cfg.type === 'pec') return r.beta / (r.k0 * cfg.n1 * cfg.n1);
+  const h = 1e-4 * r.f;
+  const a = modeAt(cfg, r.f - h), b = modeAt(cfg, r.f + h);
+  const A = a.state === 'guided' ? a : r, B = b.state === 'guided' ? b : r;
+  return (B.k0 - A.k0) / (B.beta - A.beta);
+}
+
+/** Wave impedance. Returns {mag, kind:'real'|'+j'|'-j', name}. */
+function impedance(cfg, r) {
+  const { mode, n1 } = cfg;
+  if (mode === 'TEM') return { mag: ETA0 / n1, kind: 'real', name: 'Z_TEM' };
+  if (r.state === 'evanescent') {
+    return mode === 'TE'
+      ? { mag: ETA0 * r.k0 / r.gamma, kind: '+j', name: 'Z_TE' }
+      : { mag: ETA0 * r.gamma / (r.k0 * n1 * n1), kind: '-j', name: 'Z_TM' };
+  }
+  return mode === 'TE'
+    ? { mag: ETA0 * r.k0 / r.beta, kind: 'real', name: 'Z_TE' }
+    : { mag: ETA0 * r.beta / (r.k0 * n1 * n1), kind: 'real', name: 'Z_TM' };
+}
+
+/**
+ * Transverse profile tables (rows of the x-axis, top = +x).
+ * Every field component is written as  q(x,z,t) = a(x)·cp + b(x)·sp  with
+ *   cp = e^{-γz} cos(ωt-βz),  sp = e^{-γz} sin(ωt-βz)
+ * which covers propagating (γ=0) and evanescent (β=0) behaviour at once.
+ *   S : out-of-plane (y) component   (E_y for TE and PMC-TEM, H_y for TM and PEC-TEM)
+ *   T : in-plane transverse (x) comp (H_x for TE and PMC-TEM, E_x for TM and PEC-TEM)
+ *   L : longitudinal (z) component   (H_z for TE, E_z for TM, 0 for TEM)
+ * Amplitudes are normalised so that the in-plane vector has magnitude ≈ 1.
+ */
+function buildProfile(cfg, r, NX) {
+  const pec = cfg.type === 'pec';
+  const { d, n1, n2, mode } = cfg;
+  const a = d / 2, Hw = pec ? 1.3 * d : 2.4 * d;
+  const mk = () => new Float32Array(NX);
+  const P = { NX, Hw, xs: mk(), mask: new Uint8Array(NX), Sa: mk(), Sb: mk(), Ta: mk(), Tb: mk(), La: mk(), Lb: mk(), core: new Uint8Array(NX) };
+  const k0 = r.k0, N = cfg.m - 1, even = N % 2 === 0;
+  const k0n1 = k0 * n1, dual = isDualTEM(cfg);
+  for (let j = 0; j < NX; j++) {
+    const x = (0.5 - (j + 0.5) / NX) * Hw;
+    P.xs[j] = x;
+    const inCore = Math.abs(x) <= a;
+    P.core[j] = inCore ? 1 : 0;
+    if (pec && !inCore) { P.mask[j] = 1; continue; }
+    if (mode === 'TEM') { P.Sa[j] = 1; P.Ta[j] = dual ? -1 : 1; continue; }
+    let psi, dpsi, n = n1;
+    if (pec) {
+      const xp = x + a, kx = r.kx;
+      // ψ = sin(k_x x') if it vanishes on the bottom plate, otherwise cos(k_x x')
+      if (psiZeroAt(mode, cfg.bcB)) { psi = Math.sin(kx * xp); dpsi = kx * Math.cos(kx * xp); }
+      else { psi = Math.cos(kx * xp); dpsi = -kx * Math.sin(kx * xp); }
+    } else if (inCore) {
+      const q = r.kappa;
+      if (even) { psi = Math.cos(q * x); dpsi = -q * Math.sin(q * x); }
+      else { psi = Math.sin(q * x); dpsi = q * Math.cos(q * x); }
+    } else {
+      const q = r.kappa, al = r.alpha, sg = Math.sign(x);
+      const edge = even ? Math.cos(q * a) : Math.sin(q * a);
+      psi = (even ? 1 : sg) * edge * Math.exp(-al * (Math.abs(x) - a));
+      dpsi = -al * sg * psi;
+      n = n2;
+    }
+    P.Sa[j] = psi;
+    if (mode === 'TE') {
+      P.Ta[j] = -r.beta * psi / k0n1;  P.Tb[j] = -r.gamma * psi / k0n1;  P.Lb[j] = -dpsi / k0n1;
+    } else {
+      const c = n1 / (k0 * n * n);
+      P.Ta[j] = c * r.beta * psi;      P.Tb[j] = c * r.gamma * psi;      P.Lb[j] = c * dpsi;
+    }
+  }
+  // Signed-field / energy selections (see getSel)
+  return P;
+}
+
+/* =====================================================================
+ *  3. APPLICATION STATE
+ * ===================================================================== */
+const S = {
+  type: 'pec', mode: 'TE', m: 1,
+  f: 25, n1: 1.5, n2: 1.2, d: 10, speed: 1, playing: true,
+  view: '2d', quantity: 'primary',
+  bcB: 'pec', bcT: 'pec',            // plate boundary conditions (x = 0 / x = d): 'pec' | 'pmc'
+  split: false,                      // split view: TE (top) and TM (bottom) simultaneously
+  ov: { profile: true, vec: false, rays: true },
+  zcut: 0.82, phase: 0
+};
+const NX = 150;
+/* "Active model" globals — the render/readout code reads these. In split view renderMain() swaps them per panel. */
+let cfg, P, PR, SEL, DISP, vgC = 0, Z = null, MODELS = [], PRIMARY = null;
+
+/* Choose which arrays feed the heat-map / profile for a given mode + quantity */
+function computeSel(cfg, PR) {
+  const dual = isDualTEM(cfg);
+  const prim = cfg.mode === 'TEM' && !dual ? [PR.Ta, PR.Tb] : [PR.Sa, PR.Sb];
+  const lon = [PR.La, PR.Lb];
+  const signed = S.quantity === 'long' ? lon : prim;
+  const energy = cfg.mode === 'TM' ? [[PR.Ta, PR.Tb], [PR.La, PR.Lb]] : [prim];
+  let maxA = 1e-9, maxE = 1e-9, maxV = 1e-9, maxS = 1e-9;
+  for (let j = 0; j < NX; j++) {
+    maxA = Math.max(maxA, Math.hypot(signed[0][j], signed[1][j]));
+    let e = 0; for (const [a, b] of energy) e += a[j] * a[j] + b[j] * b[j];
+    maxE = Math.max(maxE, e);
+    maxV = Math.max(maxV, Math.hypot(Math.hypot(PR.Ta[j], PR.Tb[j]), Math.hypot(PR.La[j], PR.Lb[j])));
+    maxS = Math.max(maxS, Math.hypot(PR.Sa[j], PR.Sb[j]));
+  }
+  const nm = cfg.mode === 'TEM' && !dual ? ['E', 'x'] : cfg.mode === 'TM' ? ['H', 'y'] : ['E', 'y'];
+  const ln = cfg.mode === 'TE' ? ['H', 'z'] : cfg.mode === 'TM' ? ['E', 'z'] : null;
+  return { signed, energy, maxA, maxE, maxV, maxS, prim: nm, lon: ln,
+    shown: S.quantity === 'energy' ? null : (S.quantity === 'long' ? ln : nm) };
+}
+/** True when the in-plane transverse vector is H (and the out-of-plane one is E_y): TE and PMC–PMC TEM. */
+const inPlaneIsH = c => c.mode === 'TE' || isDualTEM(c);
+
+const modeName = () => cfg.mode === 'TEM' ? 'TEM' : `${cfg.mode}<sub>${cfg.m}</sub>`;
+const modeNamePlain = () => cfg.mode === 'TEM' ? 'TEM' : `${cfg.mode}${'₀₁₂₃₄'[cfg.m]}`;
+
+/* Dispersion-plot cache: curves are rebuilt only when parameters change */
+function niceStep(range, target = 5) {
+  const raw = range / target, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+}
+function buildDisp() {
+  let fMax = Math.max(12, S.f * 1.8);
+  const st = niceStep(fMax, 5); fMax = Math.ceil(fMax / st) * st;
+  const bMax = TWO_PI * fMax * cfg.n1 / C_MM_GHZ;
+  const curves = [];
+  // Slab: TE and TM differ (TM has the (n1/n2)² factor) → draw both in split view. Plates: TE ≡ TM, one family.
+  const modes = S.split && cfg.type === 'diel' ? ['TE', 'TM'] : [cfg.mode === 'TM' ? 'TM' : 'TE'];
+  for (const md of modes) for (let m = 1; m <= 4; m++) {
+    const pts = [];
+    if (cfg.type === 'pec') {
+      const fc = plateKx(cfg, m) * C_MM_GHZ / (TWO_PI * cfg.n1);
+      if (fc < fMax) for (let i = 0; i <= 90; i++) {
+        const b = bMax * i / 90, ff = Math.hypot(fc, C_MM_GHZ * b / (TWO_PI * cfg.n1));
+        if (ff <= fMax) pts.push([b, ff]);
+      }
+    } else {
+      const NA = Math.sqrt(cfg.n1 ** 2 - cfg.n2 ** 2), fc = (m - 1) * C_MM_GHZ / (2 * cfg.d * NA);
+      const c2 = { ...cfg, m, mode: md };
+      if (fc < fMax) for (let i = 0; i <= 100; i++) {
+        const t = i / 100, ff = fc + 1e-3 + (fMax - fc) * t * t;
+        const r = modeAt(c2, ff);
+        if (r.state === 'guided') pts.push([r.beta, ff]);
+      }
+    }
+    curves.push({ m, mode: md, pts });
+  }
+  DISP = { fMax, bMax, curves };
+}
+
+/** Activate a model: the render/readout functions read the module-level globals. */
+function useModel(md) { ({ cfg, P, PR, SEL, vgC, Z } = md); }
+function buildModel(mode, m) {
+  const c = { type: S.type, mode, m, n1: S.n1, n2: S.n2, d: S.d, bcB: S.bcB, bcT: S.bcT };
+  const p = modeAt(c, S.f), pr = buildProfile(c, p, NX);
+  return { cfg: c, P: p, PR: pr, SEL: computeSel(c, pr), vgC: groupVel(c, p), Z: impedance(c, p) };
+}
+
+/* Full recomputation — called whenever any physical parameter changes */
+function recompute() {
+  MODELS = S.split ? [buildModel('TE', S.m), buildModel('TM', S.m)] : [buildModel(S.mode, S.m)];
+  PRIMARY = MODELS.find(md => md.cfg.mode === S.mode) || MODELS[0];
+  useModel(PRIMARY);
+  buildDisp();
+  updateReadout();
+  updateTexts();
+}
+
+/* =====================================================================
+ *  4. READOUT & EXPLANATION (Hebrew)
+ * ===================================================================== */
+const TILES = [['b', 'קבוע התפשטות β'], ['k', 'מספר גל רוחבי'], ['t', 'זווית קפיצה θ'], ['fc', 'תדר קטעון f<sub>c</sub>'],
+  ['vp', 'מהירות פאזה v<sub>p</sub>'], ['vg', 'מהירות חבורה v<sub>g</sub>'], ['z', 'עכבת גל Z'], ['lg', 'אורך גל מודרך λ<sub>g</sub>'],
+  ['ne', 'מקדם שבירה אפקטיבי n<sub>eff</sub>'], ['x', 'V / f ÷ f<sub>c</sub>']];
+$('metrics').innerHTML = TILES.map(([id, l]) => `<div class="tile" id="t_${id}"><div class="l">${l}</div><div class="v"></div><div class="s"></div></div>`).join('');
+function tile(id, v, s, label) {
+  const el = $('t_' + id);
+  el.children[1].innerHTML = v; el.children[2].innerHTML = s || '&nbsp;';
+  if (label) el.children[0].innerHTML = label;
+}
+
+function updateReadout() {
+  const pec = cfg.type === 'pec', ev = P.state === 'evanescent', lk = P.state === 'leaky';
+  const ms = c => fx(c * C_MS / 1e8, 3) + '×10⁸ m/s';
+  // β
+  if (ev) tile('b', `−j${fx(P.gamma, 4)}`, 'rad/mm · מדומה → דעיכה e<sup>−γz</sup>');
+  else tile('b', fx(P.beta, 4), 'rad/mm');
+  // k_x  (or κ, α)
+  if (pec) tile('k', fx(P.kx, 4), cfg.mode === 'TEM' ? 'rad/mm · k<sub>x</sub> = 0' : (isHybrid(cfg) ? 'rad/mm · (m−½)π/d' : 'rad/mm · mπ/d'), 'מספר גל רוחבי k<sub>x</sub>');
+  else tile('k', `${fx(P.kappa, 3)} / ${fx(P.alpha, 3)}`, 'rad/mm · κ ליבה / α מעטה', 'κ / α');
+  // θ
+  if (cfg.mode === 'TEM') tile('t', '0.00°', 'גל מישורי יחיד, ללא קפיצות');
+  else if (pec) tile('t', fx(P.theta, 2) + '°', ev ? 'cosθ &gt; 1 ⇒ θ → 90° (אנכי)' : `מהלך: ±θ ביחס ל־z`);
+  else tile('t', fx(P.theta, 2) + '°', `θ<sub>i</sub> = ${fx(90 - P.theta, 1)}° ${lk ? '≤' : '&gt;'} θ<sub>c</sub> = ${fx(P.thetaC, 1)}°`);
+  // cutoff
+  tile('fc', cfg.mode === 'TEM' || P.fc === 0 ? '0' : fx(P.fc, 3), cfg.mode === 'TEM' ? 'GHz · אין קטעון' : (P.fc === 0 ? 'GHz · אופן בסיסי ללא קטעון' : `GHz · f/f<sub>c</sub> = ${fx(S.f / P.fc, 2)}`));
+  // velocities
+  if (ev || lk) {
+    tile('vp', ev ? '∞' : fx(1 / (P.neff / 1), 4) + ' c', ev ? 'β = 0 · פאזה זהה לכל z' : 'מקורב (לא מונחה)');
+    tile('vg', '0', ev ? 'אין הובלת הספק ממוצעת' : 'האופן מקרין / לא מונחה');
+  } else {
+    const vp = 1 / P.neff;
+    tile('vp', fx(vp, 4) + ' c', ms(vp));
+    tile('vg', fx(vgC, 4) + ' c', ms(vgC) + (pec ? ` · v<sub>p</sub>v<sub>g</sub> = (c/n₁)²` : ''));
+  }
+  // impedance
+  const zs = Z.kind === '+j' ? 'j' : Z.kind === '-j' ? '−j' : '';
+  tile('z', `${zs}${fx(Z.mag, 1)} Ω`, `${Z.name.replace('_', '<sub>') + '</sub>'}${Z.kind === 'real' ? '' : ' · ריאקטיבית'} · η = ${fx(ETA0 / cfg.n1, 1)} Ω`);
+  // guided wavelength
+  const lam0 = C_MM_GHZ / S.f;
+  tile('lg', ev ? '∞' : fx(TWO_PI / P.beta, 3) + ' mm', `λ<sub>0</sub> = ${fx(lam0, 2)} mm`);
+  tile('ne', ev ? '0' : fx(P.neff, 4), pec ? `0 ≤ n<sub>eff</sub> ≤ n₁ = ${fx(cfg.n1, 2)}` : `n₂ = ${fx(cfg.n2, 2)} &lt; n<sub>eff</sub> &lt; n₁ = ${fx(cfg.n1, 2)}`);
+  if (pec) tile('x', P.fc ? fx(S.f / P.fc, 3) : '∞', 'f ÷ f<sub>c</sub>', 'f ÷ f<sub>c</sub>');
+  else tile('x', fx(P.V, 3), `V = k₀(d/2)√(n₁²−n₂²) · קטעון ב־${fx((cfg.m - 1) * Math.PI / 2, 2)}`, 'תדר מנורמל V');
+}
+
+function updateTexts() {
+  const ev = P.state === 'evanescent', lk = P.state === 'leaky';
+  $('tTitle').innerHTML = S.split ? `TE<sub>${cfg.m}</sub> | TM<sub>${cfg.m}</sub>` : modeName();
+  $('tSub').textContent = (cfg.type === 'pec' ? `לוחות מקבילים · x = 0: ${cfg.bcB.toUpperCase()} · x = d: ${cfg.bcT.toUpperCase()} · n₁ = ` + fx(cfg.n1, 2)
+    : 'לוח דיאלקטרי סימטרי · n₁ = ' + fx(cfg.n1, 2) + ' · n₂ = ' + fx(cfg.n2, 2));
+  const b = $('tBadge');
+  b.className = 'badge ' + (ev ? 'bad' : lk ? 'warn' : 'ok');
+  b.textContent = ev ? 'f < f_c — מתפוגג (evanescent)' : lk ? 'מתחת לקטעון — לא מונחה (דולף)' : 'מתפשט';
+  $('tShown').innerHTML = S.split ? `מוצג: ${M('E<sub>y</sub>')} (TE) · ${M('H<sub>y</sub>')} (TM)` : SEL.shown ? `מוצג: ${M(SEL.shown[0] + '<sub>' + SEL.shown[1] + '</sub>(x,z,t)')}` : (S.quantity === 'long' ? 'אין רכיב אורכי ב־TEM (E<sub>z</sub> = H<sub>z</sub> = 0)' : 'מוצג: |E|² רגעי');
+  $('cmp').dataset.active = cfg.type;
+  updateCompare();
+  $('explain').innerHTML = explain();
+  $('dispChips').innerHTML = dispChips();
+}
+
+/** Parallel-plate column of the comparison table follows the selected plate boundary conditions. */
+function updateCompare() {
+  const B = S.bcB, T = S.bcT, hyb = B !== T, kxs = hyb ? '(m−½)π/d' : 'mπ/d';
+  const nm = b => b === 'pec' ? 'PEC' : 'PMC', cond = b => b === 'pec' ? 'E<sub>tan</sub> = 0' : 'H<sub>tan</sub> = 0';
+  const fnTE = psiZeroAt('TE', B) ? 'sin' : 'cos', fnTM = psiZeroAt('TM', B) ? 'sin' : 'cos';
+  $('cmpModes').innerHTML = hyb
+    ? `${M('TE<sub>m</sub>, TM<sub>m</sub>')} בלבד — <b>אין TEM</b>`
+    : (B === 'pec' ? M('TEM (E<sub>x</sub>, H<sub>y</sub>), TE<sub>m</sub>, TM<sub>m</sub>') : M('TEM (E<sub>y</sub>, H<sub>x</sub>), TE<sub>m</sub>, TM<sub>m</sub>'));
+  $('cmpMech').innerHTML = `החזרה מלאה: ${M('Γ<sub>E</sub> = −1')} על PEC, ${M('Γ<sub>E</sub> = +1')} על PMC`;
+  $('cmpBC').innerHTML = `${nm(B)} ב־${M('x = 0')}: ${M(cond(B))}<br>${nm(T)} ב־${M('x = d')}: ${M(cond(T))}`;
+  const opp = b => b === 'pec' ? 'pmc' : 'pec';
+  $('cmpDual').innerHTML = `${M('E → H, H → −E')}: PEC ↔ PMC ו־TE ↔ TM. הזוג ${nm(B)}–${nm(T)} עובר ל־${nm(opp(B))}–${nm(opp(T))}: ${M('k<sub>x</sub>')} זהה ופרופיל ה־TE של האחד הוא פרופיל ה־TM של השני${hyb ? '; בשניהם אין TEM' : ''}.`;
+  $('cmpProfile').innerHTML = `${M('E<sub>y</sub> (TE) ∝ ' + fnTE + '(k<sub>x</sub>x′)')}<br>${M('H<sub>y</sub> (TM) ∝ ' + fnTM + '(k<sub>x</sub>x′)')}<br><span style="color:var(--mut)">${M('x′ = x + d/2')}</span>`;
+  $('cmpKx').innerHTML = `בדיד: ${M(kxs)}${hyb ? ' — כפולה חצי־שלמה של π/d (רבע גל במקום חצי)' : ''}`;
+  $('cmpFc').innerHTML = `${M('f<sub>c</sub> = k<sub>x</sub>c / (2πn<sub>1</sub>) = ' + (hyb ? '(m−½)c / (2n<sub>1</sub>d)' : 'mc / (2n<sub>1</sub>d)'))}; ${hyb ? 'אין TEM' : 'ל־TEM אין קטעון'}`;
+}
+
+function dispChips() {
+  const cols = MCOL;
+  let h = cols.map((c, i) => `<span><i style="background:${c}"></i>m = ${i + 1}</span>`).join('');
+  h += `<span><i style="background:#cbd5e1"></i>קו אור ${M('ω = cβ/n₁')}</span>`;
+  if (cfg.type === 'diel') {
+    h += `<span><i style="background:#94a3b8;border-top:2px dashed #94a3b8;height:0"></i>קו אור ${M('ω = cβ/n₂')}</span>`;
+    if (S.split) h += `<span><i style="background:#e2e8f0"></i>TE (רציף)</span><span><i style="background:repeating-linear-gradient(90deg,#e2e8f0 0 5px,transparent 5px 8px)"></i>TM (מקווקו)</span>`;
+  } else if (!isHybrid(cfg)) h += `<span><i style="background:#ffd166"></i>TEM</span>`;
+  return h;
+}
+const MCOL = ['#5ee0ff', '#ffd166', '#ff7ad9', '#8dff9c'];
+
+function explain() {
+  const ev = P.state === 'evanescent', lk = P.state === 'leaky';
+  const mn = modeName();
+  if (cfg.type === 'pec') {
+    const hyb = isHybrid(cfg), kxs = hyb ? '(m−½)π/d' : 'mπ/d';
+    const bcName = b => b === 'pec' ? 'PEC' : 'PMC', bcCond = b => b === 'pec' ? 'E<sub>tan</sub> = 0' : 'H<sub>tan</sub> = 0';
+    const pairBox = `<div class="box"><b>תנאי השפה:</b> לוח תחתון (${M('x = 0')}): ${bcName(cfg.bcB)} — ${M(bcCond(cfg.bcB))}; לוח עליון (${M('x = d')}): ${bcName(cfg.bcT)} — ${M(bcCond(cfg.bcT))}.
+        <b>דואליות:</b> ההחלפה ${M('E → H, H → −E, ε ↔ μ')} הופכת PEC ל־PMC ו־TE ל־TM — לכן PMC–PMC נראה כמו PEC–PEC עם תפקידי E ו־H מוחלפים.</div>`;
+    // ---------- TEM ----------
+    if (cfg.mode === 'TEM') {
+      if (isDualTEM(cfg)) return `
+      <h4>מה קורה? — אופן TEM בין שני לוחות PMC (דואלי)</h4>
+      ${pairBox}
+      <p>כאן השדה ה<b>אחיד</b> הוא ${M('E<sub>y</sub>')} ו־${M('H<sub>x</sub>')} בלבד, עם ${M('E<sub>z</sub> = H<sub>z</sub> = 0')}. השדה המגנטי ${M('H<sub>x</sub>')} אנכי ללוחות, ולכן ${M('H<sub>tan</sub> = 0')} מתקיים מעצמו, והשדה החשמלי ${M('E<sub>y</sub>')} משיק ללוחות ללא כל הגבלה (על PMC מותר ${M('E<sub>tan</sub> ≠ 0')}).</p>
+      <div class="box"><b>למה אין תדר קטעון?</b> השדה אינו תלוי ב־x: ${M('k<sub>x</sub> = 0')}, ולכן ${M('β = k<sub>0</sub>n<sub>1</sub> = ' + fx(P.beta, 4))} ממשי לכל תדר חיובי.</div>
+      <div class="box"><b>למה אין תלות בזווית?</b> גל מישורי יחיד לאורך z (${M('θ = 0°')}), ללא החזרות: ${M('v<sub>p</sub> = v<sub>g</sub> = c/n<sub>1</sub> = ' + fx(1 / cfg.n1, 3) + 'c')}, ${M('Z<sub>TEM</sub> = η<sub>0</sub>/n<sub>1</sub> = ' + fx(ETA0 / cfg.n1, 1) + ' Ω')}.</div>
+      <p>בתמונה: ${M('E<sub>y</sub>')} (⊙/⊗ כחול) ו־${M('H<sub>x</sub>')} (חץ כתום) — מוחלפים לעומת PEC–PEC. ההספק ${M('S = E × H')} הוא ‎+z.</p>`;
+      return `
+      <h4>מה קורה? — אופן TEM בין שני לוחות מוליכים מושלמים</h4>
+      ${pairBox}
+      <p>בין שני מוליכים אפשר לקיים הפרש פוטנציאל, ולכן מתקיים שדה רוחבי <b>אחיד</b>: ${M('E<sub>x</sub>')} ו־${M('H<sub>y</sub>')} בלבד, עם ${M('E<sub>z</sub> = H<sub>z</sub> = 0')}. השדה החשמלי אנכי ללוחות, ולכן תנאי השפה ${M('E<sub>tan</sub> = 0')} מתקיים מעצמו.</p>
+      <div class="box"><b>למה אין תדר קטעון?</b> השדה אינו תלוי ב־x, כלומר ${M('k<sub>x</sub> = 0')}, ולכן ${M('β = k<sub>0</sub>n<sub>1</sub> = ' + fx(P.beta, 4))} ממשי לכל תדר חיובי (עד DC). אין "מחיר רוחבי" שצריך לשלם כדי להתקדם.</div>
+      <div class="box"><b>למה אין תלות בזווית?</b> זהו גל מישורי יחיד שנע ישר לאורך z (${M('θ = 0°')}). חזיתות הפאזה שטוחות ואין החזרות מהלוחות, ולכן אין התאבכות בין גלים. התוצאה: ${M('v<sub>p</sub> = v<sub>g</sub> = c/n<sub>1</sub> = ' + fx(1 / cfg.n1, 3) + 'c')} (ללא נפיצה) ועכבה קבועה ${M('Z<sub>TEM</sub> = η<sub>0</sub>/n<sub>1</sub> = ' + fx(ETA0 / cfg.n1, 1) + ' Ω')}.</div>
+      <p>בתמונה: השדה E (חץ כחול) אנכי, H (⊙/⊗ כתום) מאונך לו ולכיוון ההתקדמות, וכיוון ההספק ${M('S = E × H')} הוא ‎+z.</p>`;
+    }
+    // ---------- TE / TM ----------
+    const te = cfg.mode === 'TE';
+    const fn = psiZeroAt(cfg.mode, cfg.bcB) ? 'sin' : 'cos';
+    const psiSym = te ? 'E<sub>y</sub>' : 'H<sub>y</sub>', amp = te ? 'E<sub>0</sub>' : 'H<sub>0</sub>';
+    const bcPlate = b => b === 'pec' ? 'PEC' : 'PMC';
+    const bcWhy = te
+      ? `על לוח PEC מתאפס ${M('E<sub>y</sub> = E<sub>tan</sub>')}; על לוח PMC מתאפס ${M('H<sub>tan</sub> = H<sub>z</sub> ∝ ∂E<sub>y</sub>/∂x')}, כלומר ל־${M('E<sub>y</sub>')} שיא (שיפוע אפס).`
+      : `על לוח PMC מתאפס ${M('H<sub>y</sub> = H<sub>tan</sub>')}; על לוח PEC מתאפס ${M('E<sub>tan</sub> = E<sub>z</sub> ∝ ∂H<sub>y</sub>/∂x')}, כלומר ל־${M('H<sub>y</sub>')} שיא (שיפוע אפס).`;
+    const hybBox = hyb ? `
+      <div class="box warn"><b>למה (m−½)π/d ולמה אין TEM?</b> ${bcPlate(cfg.bcB)} למטה ו־${bcPlate(cfg.bcT)} למעלה: הפרופיל חייב להתאפס בקצה אחד ולהגיע לשיא בקצה השני, ולכן ברוחב ${M('d')} נכנס מספר <b>חצי־שלם</b> של חצאי־גל רוחביים (${M('m−½')} במקום ${M('m')}) — ${M('k<sub>x</sub>d = (m−½)π')}. שדה אחיד (${M('k<sub>x</sub> = 0')}) אינו יכול לקיים ${M('E<sub>tan</sub> = 0')} בלוח אחד וגם ${M('H<sub>tan</sub> = 0')} בלוח השני, ולכן אין אופן TEM. תדר הקטעון הנמוך ביותר, ${M('f<sub>c</sub> = k<sub>x</sub>c/(2πn<sub>1</sub>)')}, הוא ${M('c/(4n<sub>1</sub>d)')} — חצי מזה של לוחות זהים.</div>` : '';
+    const evBox = ev ? `
+      <div class="box bad"><b>מתחת לתדר הקטעון (${M('f = ' + fx(S.f, 1) + ' &lt; f<sub>c</sub> = ' + fx(P.fc, 2))} GHz):</b> ${M('k<sub>x</sub> = ' + kxs)} גדול מ־${M('n<sub>1</sub>k<sub>0</sub>')}, ולכן ${M('β = −jγ')} מדומה, ${M('γ = ' + fx(P.gamma, 3))} Np/mm. השדה דועך כ־${M('e<sup>−γz</sup>')} (אורך דעיכה ${fx(1 / P.gamma, 2)} mm) ואינו מתקדם — הפאזה זהה לכל z. אין הובלת הספק ממוצעת והעכבה ${te ? 'השראית (+j)' : 'קיבולית (−j)'}. הדעיכה אינה אובדן אנרגיה אלא החזרה: הגלים המישוריים קופצים אנכית בלבד (${M('θ = 90°')}).</div>` : '';
+    const temNote = !hyb && ((te && cfg.bcB === 'pmc') || (!te && cfg.bcB === 'pec')) ? ` ${M((te ? 'TE' : 'TM') + '<sub>0</sub>')} הוא בעצם TEM.` : '';
+    return `
+      <h4>מה קורה? — אופן ${M(mn)} בין לוחות ${bcPlate(cfg.bcB)} (תחתון) ו־${bcPlate(cfg.bcT)} (עליון)</h4>
+      ${pairBox}
+      <p>${M(psiSym + ' = ' + amp + ' ' + fn + '(k<sub>x</sub>x′) e<sup>−jβz</sup>')} כאשר ${M('x′ = x + d/2')} (מ־0 בלוח התחתון עד ${M('d')} בעליון) ו־${M('k<sub>x</sub> = ' + kxs + ' = ' + fx(P.kx, 3))} rad/mm. ${bcWhy} קיימים גם רכיבים אורכיים (${te ? M('H<sub>z</sub> ≠ 0') : M('E<sub>z</sub> ≠ 0')}) — לכן זה אינו TEM.</p>
+      <div class="box"><b>שני גלים מישוריים:</b> ${M(fn + '(k<sub>x</sub>x′)')} הוא סכום של ${M('e<sup>+jk<sub>x</sub>x′</sup>')} ו־${M('e<sup>−jk<sub>x</sub>x′</sup>')} — שני גלים מישוריים עם וקטורי גל ${M('k<sub>±</sub> = ±k<sub>x</sub>x̂ + βẑ')}, הנעים בזווית ${M('±θ = ±' + fx(P.theta, 1) + '°')} ומוחזרים בין הלוחות. ב־x הם יוצרים <b>גל עומד</b> ("חבל קפיצה" — ראו את חתך הפרופיל), וב־z <b>גל מתקדם</b>. ${M('cos θ = β/(n<sub>1</sub>k<sub>0</sub>)')}.</div>
+      ${hybBox}
+      ${evBox}
+      ${ev ? '' : (te
+        ? `<p>קרוב לקטעון ${M('θ → 90°')} והגלים כמעט קופצים אנכית: ${M('v<sub>g</sub> = (c/n<sub>1</sub>)cosθ → 0')}, בעוד ${M('v<sub>p</sub> = c/(n<sub>1</sub>cosθ) → ∞')} (מהירות פאזה אינה מהירות אנרגיה; ${M('v<sub>p</sub>v<sub>g</sub> = (c/n<sub>1</sub>)²')}). העכבה ${M('Z<sub>TE</sub> = ωμ/β = η/cosθ = ' + fx(Z.mag, 1) + ' Ω')}.</p>`
+        : `<p>העכבה ${M('Z<sub>TM</sub> = β/(ωε) = η cosθ = ' + fx(Z.mag, 1) + ' Ω')} (קטנה מ־η, בניגוד ל־TE שבו ${M('Z<sub>TE</sub> = η/cosθ')}). מהירות החבורה ${M('v<sub>g</sub> = (c/n<sub>1</sub>)cosθ = ' + fx(vgC, 3) + 'c')}.</p>`)}
+      ${temNote ? `<p>${temNote}</p>` : ''}`;
+  }
+  /* ---------------- dielectric slab ---------------- */
+  const pol = cfg.mode;
+  const head = `<h4>מה קורה? — אופן ${M(mn)} בלוח דיאלקטרי סימטרי</h4>`;
+  const noTEM = `<div class="box warn"><b>למה אין כאן TEM?</b> אופן TEM היה דורש ${M('k<sub>x</sub> = 0')}, כלומר ${M('β = n<sub>1</sub>k<sub>0</sub>')} בליבה אך ${M('β = n<sub>2</sub>k<sub>0</sub>')} במעטה. ‎β חייב להיות זהה בשני צדי הגבול (התאמת פאזה), וזה אפשרי רק אם ${M('n<sub>1</sub> = n<sub>2</sub>')}. בנוסף אין כאן מוליכים שמאפשרים שדה רוחבי אחיד — לכן רק ${M('TE<sub>m</sub>')} ו־${M('TM<sub>m</sub>')}.</div>`;
+  if (lk) return head + `
+    <div class="box bad"><b>האופן אינו מונחה:</b> ${M('V = ' + fx(P.V, 3) + ' ≤ (m−1)π/2 = ' + fx((cfg.m - 1) * Math.PI / 2, 3))}, כלומר ${M('f &lt; f<sub>c</sub> = ' + fx(P.fc, 2))} GHz. אין פתרון ל־${M('u tan u = w')}: הזווית ${M('θ<sub>i</sub>')} קטנה מ־${M('θ<sub>c</sub> = ' + fx(P.thetaC, 1) + '°')}, ההחזרה אינה כוללת, והאנרגיה מקרינה אל המעטה. (התמונה כאן איכותית בלבד.)</div>
+    <p>הגדילו את התדר, את העובי ${M('d')} או את הניגודיות ${M('n<sub>1</sub> − n<sub>2</sub>')} כדי להעלות את ${M('V')} מעל נקודת הקטעון.</p>${noTEM}`;
+  return head + `
+    <p>בליבה (${M('|x| &lt; d/2')}) מתקיים <b>גל עומד</b> ${M(((cfg.m - 1) % 2 === 0 ? 'cos' : 'sin') + '(κx)')} עם ${M('κ = ' + fx(P.kappa, 3))} rad/mm, ובמעטה <b>זנב מתפוגג</b> ${M('e<sup>−α|x|</sup>')} עם ${M('α = ' + fx(P.alpha, 3))} rad/mm. הקשר: ${M('κ² + α² = (n<sub>1</sub>² − n<sub>2</sub>²)k<sub>0</sub>²')}, כלומר ${M('u² + w² = V²')} עם ${M('u = ' + fx(P.u, 3) + ', w = ' + fx(P.w, 3) + ', V = ' + fx(P.V, 3))}.</p>
+    <p>ערכי κ ו־α נמצאים נומרית מהמשוואה ${pol === 'TE' ? M('u tan u = w &nbsp;(זוגי), &nbsp; −u cot u = w &nbsp;(אי־זוגי)') : M('u tan u = (n<sub>1</sub>/n<sub>2</sub>)² w &nbsp;(זוגי), &nbsp; −u cot u = (n<sub>1</sub>/n<sub>2</sub>)² w &nbsp;(אי־זוגי)')}.</p>
+    <div class="box"><b>החזרה כוללת פנימית:</b> זווית הפגיעה בגבול ${M('θ<sub>i</sub> = 90° − θ = ' + fx(90 - P.theta, 1) + '°')} גדולה מהזווית הקריטית ${M('θ<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>) = ' + fx(P.thetaC, 1) + '°')}, ולכן שני הגלים המישוריים (${M('±θ')} ביחס ל־z) מוחזרים במלואם — אך השדה "מדגדג" אל המעטה לעומק ${M('δ = 1/α = ' + fx(1 / P.alpha, 2))} mm. ${pol === 'TM' ? `ב־TM רכיב ${M('E<sub>x</sub>')} קופץ בגבול בפקטור ${M('(n<sub>1</sub>/n<sub>2</sub>)² = ' + fx((cfg.n1 / cfg.n2) ** 2, 2))} (רציפות ${M('D<sub>x</sub>')}).` : ''}</div>
+    <p>בניגוד ל־PEC, ${M('n<sub>2</sub>k<sub>0</sub> &lt; β = ' + fx(P.beta, 3) + ' &lt; n<sub>1</sub>k<sub>0</sub>')}, והזווית אינה בדידה ב־mπ/d אלא נקבעת ע"י ‎V. ${M('Z<sub>' + pol + '</sub> = ' + fx(Z.mag, 1) + ' Ω')}, ${M('v<sub>g</sub> = ' + fx(vgC, 3) + 'c')} (נגזרת נומרית ${M('dω/dβ')}).</p>${noTEM}`;
+}
+
+/* =====================================================================
+ *  5. CANVAS PLUMBING & DRAWING HELPERS
+ * ===================================================================== */
+const cv = $('cv'), ctx = cv.getContext('2d');
+const cvD = $('cvD'), ctxD = cvD.getContext('2d');
+let DPR = 1, CW = 0, CH = 0, DW = 0, DH = 0;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let r = cv.getBoundingClientRect(); CW = r.width; CH = r.height;
+  cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR);
+  r = cvD.getBoundingClientRect(); DW = r.width; DH = r.height;
+  cvD.width = Math.round(DW * DPR); cvD.height = Math.round(DH * DPR);
+}
+new ResizeObserver(resize).observe($('stageWrap'));
+new ResizeObserver(resize).observe(cvD.parentElement);
+
+const HEB = /[\u0590-\u05FF]/;
+/** Text with optional subscripts written as _x or _{xy}. (Use for Latin/math labels.) */
+function rich(c, s, x, y, o = {}) {
+  const size = o.size || 11, weight = o.weight || 400, align = o.align || 'left';
+  const parts = s.split(/(_\{[^}]*\}|_[A-Za-z0-9]|\^\{[^}]*\})/).filter(Boolean).map(t => {
+    if (t.length > 1 && (t[0] === '_' || t[0] === '^')) return { t: t.replace(/^[_^]\{?|\}$/g, ''), sub: t[0] === '_', sup: t[0] === '^' };
+    return { t, sub: false, sup: false };
+  });
+  const fnt = p => `${weight} ${p.sub || p.sup ? size * 0.72 : size}px ${FONT}`;
+  let w = 0;
+  for (const p of parts) { c.font = fnt(p); p.w = c.measureText(p.t).width; w += p.w; }
+  let cx = align === 'left' ? x : align === 'center' ? x - w / 2 : x - w;
+  c.fillStyle = o.color || '#9fb0c8'; c.textAlign = 'left'; c.textBaseline = o.base || 'alphabetic';
+  c.direction = HEB.test(s) ? 'rtl' : 'ltr';
+  for (const p of parts) { c.font = fnt(p); c.fillText(p.t, cx, y + (p.sub ? size * 0.25 : p.sup ? -size * 0.4 : 0)); cx += p.w; }
+  return w;
+}
+function arrow(c, x0, y0, x1, y1, color, lw = 1.6, head = 6) {
+  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+  if (L < 1.5) return;
+  const ux = dx / L, uy = dy / L, h = Math.min(head, L * 0.6);
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = lw;
+  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - ux * h * 0.6, y1 - uy * h * 0.6); c.stroke();
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - ux * h - uy * h * 0.45, y1 - uy * h + ux * h * 0.45);
+  c.lineTo(x1 - ux * h + uy * h * 0.45, y1 - uy * h - ux * h * 0.45); c.closePath(); c.fill();
+}
+
+/* Colour look-up tables (diverging for signed fields, "inferno-like" for energy) */
+function buildLUT(stops, n = 512) {
+  const lut = new Uint32Array(n);
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1); let k = 0;
+    while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
+    const [t0, c0] = stops[k], [t1, c1] = stops[k + 1], u = clamp((t - t0) / (t1 - t0), 0, 1);
+    const r = c0[0] + (c1[0] - c0[0]) * u, g = c0[1] + (c1[1] - c0[1]) * u, b = c0[2] + (c1[2] - c0[2]) * u;
+    lut[i] = (255 << 24) | ((b | 0) << 16) | ((g | 0) << 8) | (r | 0);
+  }
+  return lut;
+}
+const LUTN = 512;
+const LUT_SIGNED = buildLUT([[0, [120, 232, 255]], [0.225, [35, 110, 235]], [0.5, [10, 16, 32]], [0.775, [235, 95, 60]], [1, [255, 218, 110]]], LUTN);
+const LUT_ENERGY = buildLUT([[0, [10, 16, 32]], [0.3, [62, 30, 122]], [0.6, [200, 60, 92]], [0.85, [250, 160, 50]], [1, [255, 242, 170]]], LUTN);
+
+/* =====================================================================
+ *  6. MAIN FIELD VISUALISATION
+ * ===================================================================== */
+const HEAT_NZ = 640;
+const hc = document.createElement('canvas'); hc.width = HEAT_NZ; hc.height = NX;
+const hctx = hc.getContext('2d');
+const himg = hctx.createImageData(HEAT_NZ, NX);
+const hu32 = new Uint32Array(himg.data.buffer);
+const cpA = new Float32Array(HEAT_NZ), spA = new Float32Array(HEAT_NZ);
+const GEO = { R: null, scale: 1, Zw: 1 };
+
+/** Layout one panel of the main canvas: heat/3D region on the left, optional profile panel on the right.
+ *  box = {y, h}: vertical slice of the canvas; compact = split-view half (smaller margins). */
+function layoutMain(box = { y: 0, h: CH }, compact = false) {
+  const profW = S.ov.profile ? Math.min(240, CW * 0.22) : 0;
+  const top = compact ? 24 : 28, bot = compact ? 16 : 30;
+  const R = { x: 12, y: box.y + top, w: CW - 24 - (profW ? profW + 12 : 0), h: box.h - top - bot };
+  const Rp = profW ? { x: R.x + R.w + 12, y: R.y, w: profW - 0, h: R.h } : null;
+  GEO.R = R; GEO.Rp = Rp;
+  GEO.scale = R.h / PR.Hw; GEO.Zw = R.w / GEO.scale;
+  return R;
+}
+/** Time/space carriers for this frame: cp = e^{-γz}cos(ωt-βz), sp = e^{-γz}sin(ωt-βz) */
+function updateCarriers(ph) {
+  const Zw = GEO.Zw;
+  for (let i = 0; i < HEAT_NZ; i++) {
+    const z = (i + 0.5) / HEAT_NZ * Zw, e = P.gamma ? Math.exp(-P.gamma * z) : 1, arg = ph - P.beta * z;
+    cpA[i] = e * Math.cos(arg); spA[i] = e * Math.sin(arg);
+  }
+}
+function zCarrier(z, ph) {
+  const e = P.gamma ? Math.exp(-P.gamma * z) : 1, arg = ph - P.beta * z;
+  return [e * Math.cos(arg), e * Math.sin(arg)];
+}
+
+function renderHeat(R) {
+  const NZ = HEAT_NZ, max = LUTN - 1;
+  if (S.quantity !== 'energy') {
+    const [qa, qb] = SEL.signed, k = max / 2 / SEL.maxA, half = max / 2;
+    for (let j = 0; j < NX; j++) {
+      const row = j * NZ;
+      if (PR.mask[j]) { hu32.fill(0, row, row + NZ); continue; }
+      const a = qa[j] * k, b = qb[j] * k;
+      for (let i = 0; i < NZ; i++) {
+        let idx = half + a * cpA[i] + b * spA[i];
+        idx = idx < 0 ? 0 : idx > max ? max : idx;
+        hu32[row + i] = LUT_SIGNED[idx | 0];
+      }
+    }
+  } else {
+    const c = SEL.energy, k = max / SEL.maxE;
+    for (let j = 0; j < NX; j++) {
+      const row = j * NZ;
+      if (PR.mask[j]) { hu32.fill(0, row, row + NZ); continue; }
+      const a1 = c[0][0][j], b1 = c[0][1][j], a2 = c[1] ? c[1][0][j] : 0, b2 = c[1] ? c[1][1][j] : 0;
+      for (let i = 0; i < NZ; i++) {
+        const u = a1 * cpA[i] + b1 * spA[i], v = a2 * cpA[i] + b2 * spA[i];
+        let idx = (u * u + v * v) * k; idx = idx > max ? max : idx;
+        hu32[row + i] = LUT_ENERGY[idx | 0];
+      }
+    }
+  }
+  hctx.putImageData(himg, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(hc, R.x, R.y, R.w, R.h);
+}
+
+/** Plates (PEC / PMC) or core outline (dielectric) drawn over the heat map. */
+function drawStructure(R) {
+  const sc = GEO.scale, yc = R.y + R.h / 2, a = S.d / 2, yT = yc - a * sc, yB = yc + a * sc;
+  if (cfg.type === 'pec') {
+    const plates = [[R.y, yT, 'x = d', cfg.bcT, true], [yB, R.y + R.h, 'x = 0', cfg.bcB, false]];
+    for (const [y0, y1, lab, bc, top] of plates) {
+      const pmc = bc === 'pmc';
+      // PEC: cool metallic silver.  PMC: warm amber with magnetic hatching.
+      const dark = pmc ? '#4a3410' : '#3a4658', light = pmc ? '#e0a93e' : '#9aa7b8';
+      const g = ctx.createLinearGradient(0, y0, 0, y1);
+      g.addColorStop(0, top ? dark : light); g.addColorStop(1, top ? light : dark);
+      ctx.fillStyle = g; ctx.fillRect(R.x, y0, R.w, y1 - y0);
+      if (pmc) {
+        ctx.save(); ctx.beginPath(); ctx.rect(R.x, y0, R.w, y1 - y0); ctx.clip();
+        ctx.strokeStyle = 'rgba(255,236,170,.38)'; ctx.lineWidth = 1; ctx.beginPath();
+        const hh = y1 - y0;
+        for (let x = R.x - hh; x < R.x + R.w; x += 9) { ctx.moveTo(x, y1); ctx.lineTo(x + hh, y0); }
+        ctx.stroke(); ctx.restore();
+      }
+      if (y1 - y0 > 12) rich(ctx, `${pmc ? 'PMC  (H_{tan}=0)' : 'PEC  (E_{tan}=0)'}   ${lab}`, R.x + R.w - 8, (y0 + y1) / 2 + 4, { align: 'right', color: pmc ? '#2b1d05' : '#0b1424', size: y1 - y0 > 20 ? 11 : 10, weight: 700 });
+    }
+    ctx.lineWidth = 1.5;
+    for (const [y, bc] of [[yT, cfg.bcT], [yB, cfg.bcB]]) {
+      ctx.strokeStyle = bc === 'pmc' ? '#ffd166' : '#e8eef7'; ctx.setLineDash(bc === 'pmc' ? [8, 4] : []);
+      ctx.beginPath(); ctx.moveTo(R.x, y); ctx.lineTo(R.x + R.w, y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  } else {
+    ctx.fillStyle = 'rgba(94,224,255,0.045)'; ctx.fillRect(R.x, yT, R.w, yB - yT);
+    ctx.strokeStyle = 'rgba(94,224,255,.75)'; ctx.lineWidth = 1.2; ctx.setLineDash([7, 5]);
+    ctx.beginPath(); ctx.moveTo(R.x, yT); ctx.lineTo(R.x + R.w, yT); ctx.moveTo(R.x, yB); ctx.lineTo(R.x + R.w, yB); ctx.stroke();
+    ctx.setLineDash([]);
+    const xr = R.x + R.w - 8, lab = (heb, math, y, color, weight) => { const w = rich(ctx, math, xr, y, { align: 'right', color, size: 11, weight }); rich(ctx, heb, xr - w - 6, y, { align: 'right', color, size: 11, weight }); };
+    lab('ליבה', `n_1 = ${fx(cfg.n1, 2)}`, yc + 4, '#8fe8ff', 500);
+    lab('מעטה', `n_2 = ${fx(cfg.n2, 2)}`, R.y + 16, '#a79bff', 500);
+    lab('מעטה', `n_2 = ${fx(cfg.n2, 2)}`, R.y + R.h - 8, '#a79bff', 500);
+    rich(ctx, 'x = +d/2', xr, yT - 5, { align: 'right', color: '#8fe8ff', size: 10 });
+    rich(ctx, 'x = −d/2', xr, yB + 13, { align: 'right', color: '#8fe8ff', size: 10 });
+  }
+}
+
+/** E (blue) / H (orange) vector field on a sparse grid. */
+function drawVectors(R, ph) {
+  const sc = GEO.scale, yc = R.y + R.h / 2, d = S.d, pec = cfg.type === 'pec';
+  const rows = (pec ? [-.4, -.2, 0, .2, .4] : [-.9, -.6, -.3, 0, .3, .6, .9]).map(v => v * d);
+  const step = rows[1] - rows[0], dxs = Math.max(38, R.w / 28), Lmax = Math.min(dxs, step * sc) * 0.85;
+  const inCol = inPlaneIsH(cfg) ? '#ff9b3d' : '#4aa3ff', sCol = inPlaneIsH(cfg) ? '#4aa3ff' : '#ff9b3d';
+  const Rmax = Math.min(dxs, step * sc) * 0.27;
+  const rowIdx = x => clamp(Math.floor((0.5 - x / PR.Hw) * NX), 0, NX - 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
+  for (const x of rows) {
+    const j = rowIdx(x), y = yc - x * sc, j2 = rowIdx(x + step / 2), y2 = yc - (x + step / 2) * sc;
+    for (let px = R.x + dxs * 0.5; px < R.x + R.w; px += dxs) {
+      const z = (px - R.x) / sc, [cp, sp] = zCarrier(z, ph);
+      const t = PR.Ta[j] * cp + PR.Tb[j] * sp, l = PR.La[j] * cp + PR.Lb[j] * sp;
+      const m = Math.hypot(t, l) / SEL.maxV;
+      if (m > 0.02) arrow(ctx, px, y, px + Lmax * l / SEL.maxV, y - Lmax * t / SEL.maxV, inCol, 1.7, 6);
+      // out-of-plane component: ⊙ (towards viewer, +y) / ⊗ (away)
+      const px2 = px + dxs / 2, s = (PR.Sa[j2] * cp + PR.Sb[j2] * sp) / SEL.maxS, r = Rmax * Math.abs(s);
+      if (j2 >= 0 && !PR.mask[j2] && r > 2.2) {
+        ctx.strokeStyle = sCol; ctx.fillStyle = sCol; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(px2, y2, r, 0, TWO_PI); ctx.stroke();
+        if (s > 0) { ctx.beginPath(); ctx.arc(px2, y2, Math.max(1.4, r * 0.28), 0, TWO_PI); ctx.fill(); }
+        else { const q = r * 0.62; ctx.beginPath(); ctx.moveTo(px2 - q, y2 - q); ctx.lineTo(px2 + q, y2 + q); ctx.moveTo(px2 + q, y2 - q); ctx.lineTo(px2 - q, y2 + q); ctx.stroke(); }
+      }
+    }
+  }
+  ctx.restore();
+}
+
+/** Plane-wave decomposition: zig-zag rays (TE/TM) or flat wavefronts (TEM). */
+function drawRays(R, ph) {
+  const sc = GEO.scale, yc = R.y + R.h / 2, a = S.d / 2, yT = yc - a * sc, yB = yc + a * sc, Zw = GEO.Zw;
+  const zx = z => R.x + z * sc;
+  ctx.save(); ctx.beginPath(); ctx.rect(R.x, R.y, R.w, R.h); ctx.clip();
+  if (cfg.mode === 'TEM') {
+    const lam = TWO_PI / P.beta;
+    if (lam * sc > 7) {
+      const z0 = ((ph / P.beta) % lam + lam) % lam;
+      ctx.strokeStyle = 'rgba(255,209,102,.85)'; ctx.lineWidth = 1.6; ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      for (let z = z0; z < Zw; z += lam) { ctx.moveTo(zx(z), yT + 2); ctx.lineTo(zx(z), yB - 2); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    arrow(ctx, R.x + 26, yc, R.x + 100, yc, '#ffd166', 2.4, 9);
+    rich(ctx, 'k = n_1k_0 ẑ   (θ = 0°)', R.x + 26, yc - 10, { color: '#ffd166', size: 12, weight: 600 });
+    ctx.restore(); return;
+  }
+  const ev = P.state === 'evanescent', lk = P.state === 'leaky', c = P.cosT, sn = Math.sqrt(Math.max(1 - c * c, 0));
+  const cols = ['#5ee0ff', '#ff7ad9'];
+  if (ev) {
+    for (const zf of [0.1, 0.1 + 0.1 * Math.min(2, 1 / (P.gamma * Zw))]) {
+      const x = zx(zf * Zw);
+      arrow(ctx, x - 6, yB - 3, x - 6, yT + 3, cols[0], 2, 8);
+      arrow(ctx, x + 6, yT + 3, x + 6, yB - 3, cols[1], 2, 8);
+    }
+    rich(ctx, 'θ = 90°: k = ±k_x x̂, β = 0', zx(0.1 * Zw) + 18, yc - 4, { color: '#ffe9b0', size: 12, weight: 600 });
+    ctx.restore(); return;
+  }
+  let dz = S.d * c / Math.max(sn, 1e-3);
+  dz = Math.max(dz, 26 / sc);
+  const al = 1 / Math.max(P.alpha, 1e-6), halfClad = (PR.Hw / 2 - a);
+  for (let r = 0; r < 2; r++) {
+    const pts = [];
+    for (let k = 0; k * dz <= Zw + dz; k++) { const xw = ((k + r) % 2 === 0) ? -a : a; pts.push([zx(k * dz), yc - xw * sc, xw]); }
+    ctx.strokeStyle = cols[r]; ctx.lineWidth = 2; ctx.shadowColor = cols[r]; ctx.shadowBlur = 8;
+    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 12]); ctx.lineDashOffset = -ph * 9;
+    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]);
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      if (Math.hypot(x1 - x0, y1 - y0) > 46) { const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, ux = (x1 - x0), uy = (y1 - y0), L = Math.hypot(ux, uy); arrow(ctx, mx - ux / L * 6, my - uy / L * 6, mx + ux / L * 6, my + uy / L * 6, '#fff', 1.4, 9); }
+      ctx.fillStyle = cols[r]; ctx.beginPath(); ctx.arc(x1, y1, 3, 0, TWO_PI); ctx.fill();
+      if (cfg.type === 'diel' && i < pts.length - 1) {
+        // evanescent penetration (guided) or leakage (non-guided) at each reflection
+        const up = pts[i][2] > 0, len = (lk ? 0.85 : Math.min(al, halfClad * 0.9)) * sc, yEnd = up ? y1 - len : y1 + len;
+        const g = ctx.createLinearGradient(0, y1, 0, yEnd);
+        g.addColorStop(0, cols[r]); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1, yEnd); ctx.stroke();
+      }
+    }
+  }
+  // angle arc at a lower reflection vertex away from the inset panel
+  let kArc = 0; while (kArc < 40 && zx(kArc * dz) < R.x + 210 && zx((kArc + 2) * dz) < R.x + R.w - 70) kArc += 2;
+  const ax = zx(kArc * dz), ay = yB;
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ax, ay, 30, -P.theta / DEG, 0); ctx.stroke();
+  rich(ctx, `θ = ${fx(P.theta, 1)}°`, ax + 36, ay - 8, { color: '#fff', size: 12, weight: 700 });
+  // k-vector triangle inset
+  const bx = R.x + 12, by = R.y + R.h - 12, w = 150, h = 92;
+  ctx.fillStyle = 'rgba(5,10,20,.72)'; ctx.strokeStyle = 'rgba(120,150,200,.35)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.rect(bx, by - h, w, h); ctx.fill(); ctx.stroke();
+  const L = 78, ox = bx + 16, oy = by - 14, kx2 = ox + L * c, ky2 = oy - L * sn;
+  arrow(ctx, ox, oy, kx2, oy, '#e2e8f0', 1.8, 7);
+  arrow(ctx, kx2, oy, kx2, ky2, '#5ee0ff', 1.8, 7);
+  arrow(ctx, ox, oy, kx2, ky2, '#ff7ad9', 2.2, 8);
+  rich(ctx, 'β', (ox + kx2) / 2 - 3, oy + 12, { color: '#e2e8f0', size: 11, weight: 600 });
+  rich(ctx, cfg.type === 'pec' ? 'k_x' : 'κ', kx2 + 5, (oy + ky2) / 2 + 3, { color: '#5ee0ff', size: 11, weight: 600 });
+  rich(ctx, 'k = n_1k_0', ox + 4, (oy + ky2) / 2 - 8, { color: '#ff7ad9', size: 11, weight: 600 });
+  ctx.restore();
+}
+
+/** Pseudo-3D height-field of the shown quantity (painter's algorithm, back to front). */
+function render3D(R, ph) {
+  const rows = 38, cols = 200, amp = R.h * 0.19, depth = R.h * 0.3, shear = R.w * 0.14;
+  const baseFront = R.y + R.h - amp - 8, x0 = R.x + 8, wz = R.w - shear - 16;
+  const Hw = PR.Hw, a = S.d / 2, energy = S.quantity === 'energy';
+  const bx = xf => x0 + xf * shear, by = xf => baseFront - xf * depth;
+  const val = (j, i) => {
+    if (!energy) return (SEL.signed[0][j] * cpA[i] + SEL.signed[1][j] * spA[i]) / SEL.maxA;
+    let e = 0; for (const [qa, qb] of SEL.energy) { const u = qa[j] * cpA[i] + qb[j] * spA[i]; e += u * u; }
+    return e / SEL.maxE * 1.4 - 0.2;
+  };
+  const plane = (xf0, xf1, fill, stroke, dash) => {
+    ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(bx(xf0), by(xf0)); ctx.lineTo(bx(xf0) + wz, by(xf0)); ctx.lineTo(bx(xf1) + wz, by(xf1)); ctx.lineTo(bx(xf1), by(xf1)); ctx.closePath();
+    if (fill) ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+  };
+  plane(0, 1, 'rgba(20,36,64,.55)', 'rgba(120,150,200,.35)');
+  const xfa = 0.5 - a / Hw, xfb = 0.5 + a / Hw;
+  if (cfg.type === 'diel') { plane(xfa, xfb, 'rgba(94,224,255,.07)', 'rgba(94,224,255,.6)', [6, 5]); }
+  const wall = (xf, alpha) => {
+    ctx.fillStyle = `rgba(160,175,196,${alpha})`; ctx.strokeStyle = '#b9c4d4'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(bx(xf), by(xf)); ctx.lineTo(bx(xf) + wz, by(xf)); ctx.lineTo(bx(xf) + wz, by(xf) - amp * 1.9); ctx.lineTo(bx(xf), by(xf) - amp * 1.9); ctx.closePath(); ctx.fill(); ctx.stroke();
+  };
+  if (cfg.type === 'pec') wall(xfb, 0.16);
+  for (let k = rows - 1; k >= 0; k--) {
+    const xf = (k + 0.5) / rows, j = clamp(Math.floor((1 - xf) * NX), 0, NX - 1);
+    if (PR.mask[j]) continue;
+    const bxx = bx(xf), byy = by(xf);
+    ctx.beginPath();
+    for (let i = 0; i < cols; i++) {
+      const u = i / (cols - 1), ii = Math.min(HEAT_NZ - 1, Math.round(u * (HEAT_NZ - 1)));
+      const px = bxx + u * wz, py = byy - amp * val(j, ii);
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.strokeStyle = PR.core[j] ? `rgba(94,224,255,${0.55 + 0.45 * xf})` : 'rgba(150,130,255,.5)';
+    ctx.lineWidth = PR.core[j] ? 1.5 : 1.1;
+    ctx.stroke();
+    ctx.lineTo(bxx + wz, byy + amp + 4); ctx.lineTo(bxx, byy + amp + 4); ctx.closePath();
+    ctx.fillStyle = PR.core[j] ? 'rgba(9,22,44,.93)' : 'rgba(10,14,34,.9)'; ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i < cols; i++) {
+      const u = i / (cols - 1), ii = Math.min(HEAT_NZ - 1, Math.round(u * (HEAT_NZ - 1)));
+      const px = bxx + u * wz, py = byy - amp * val(j, ii);
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+  }
+  if (cfg.type === 'pec') wall(xfa, 0.1);
+  // fixed-z cut marker
+  const zx = x0 + S.zcut * wz;
+  ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(zx, by(0)); ctx.lineTo(zx + shear, by(1)); ctx.stroke(); ctx.setLineDash([]);
+  rich(ctx, 'z →', x0 + wz - 18, by(0) + amp + 16, { color: '#8fa3c2', size: 12 });
+  rich(ctx, 'x', x0 + wz + shear + 4, by(1) - 4, { color: '#8fa3c2', size: 12 });
+}
+
+/** Cross-section profile at fixed z: the "jump rope" (standing wave in x) with its envelope. */
+function drawProfile(R, Rp, ph) {
+  if (!Rp) return;
+  const sc = GEO.scale, yc = R.y + R.h / 2, a = S.d / 2, cx = Rp.x + Rp.w / 2, half = Rp.w / 2 * 0.86;
+  ctx.fillStyle = 'rgba(10,20,38,.88)'; ctx.strokeStyle = 'rgba(120,150,200,.3)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.rect(Rp.x, Rp.y, Rp.w, Rp.h); ctx.fill(); ctx.stroke();
+  const zc = S.zcut * GEO.Zw, [cp, sp] = zCarrier(zc, ph), env = Math.hypot(cp, sp);
+  const nrm = P.gamma && env > 1e-9 ? 1 / env : 1;   // below cutoff: show the shape, not the (tiny) decayed amplitude
+  const [qa, qb] = SEL.signed;
+  ctx.strokeStyle = 'rgba(94,224,255,.55)'; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); for (const xw of [a, -a]) { ctx.moveTo(Rp.x, yc - xw * sc); ctx.lineTo(Rp.x + Rp.w, yc - xw * sc); } ctx.stroke();
+  ctx.strokeStyle = 'rgba(160,180,210,.35)'; ctx.beginPath(); ctx.moveTo(cx, Rp.y); ctx.lineTo(cx, Rp.y + Rp.h); ctx.stroke(); ctx.setLineDash([]);
+  // envelope ± and instantaneous curve
+  const path = f => {
+    ctx.beginPath(); let pen = false;
+    for (let j = 0; j < NX; j++) {
+      if (PR.mask[j]) { pen = false; continue; }
+      const p = cx + f(j) * nrm * half / SEL.maxA, q = yc - PR.xs[j] * sc;
+      pen ? ctx.lineTo(p, q) : ctx.moveTo(p, q); pen = true;
+    }
+  };
+  ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+  path(j => Math.hypot(qa[j], qb[j]) * env); ctx.stroke();
+  path(j => -Math.hypot(qa[j], qb[j]) * env); ctx.stroke(); ctx.setLineDash([]);
+  path(j => qa[j] * cp + qb[j] * sp);
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.2; ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0;
+  const nm = SEL.shown || SEL.prim;
+  rich(ctx, `${nm[0]}_${nm[1]}(x)  @ z = z_c`, Rp.x + 8, Rp.y + 16, { color: '#ffe9b0', size: 12, weight: 600 });
+  rich(ctx, (cfg.type === 'pec' ? 'גל עומד בין הלוחות' : 'עומד בליבה + זנב מתפוגג') + (nrm !== 1 ? ' (מנורמל)' : ''), Rp.x + Rp.w - 8, Rp.y + Rp.h - 8, { align: 'right', color: '#8fa3c2', size: 11 });
+}
+
+/** Draw one complete panel (field + structure + overlays + profile + header) for model md inside box = {y, h}. */
+function renderPanel(md, box, compact) {
+  useModel(md);
+  const ph = S.phase, R = layoutMain(box, compact);
+  updateCarriers(ph);
+  if (S.view === '2d') {
+    renderHeat(R); drawStructure(R);
+    if (S.ov.vec) drawVectors(R, ph);
+    if (S.ov.rays) drawRays(R, ph);
+    // fixed-z cut line
+    const zx = R.x + S.zcut * R.w;
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(zx, R.y); ctx.lineTo(zx, R.y + R.h); ctx.stroke(); ctx.setLineDash([]);
+    rich(ctx, 'z_c', zx + 4, R.y + 12, { color: '#fff', size: 11, weight: 600 });
+  } else render3D(R, ph);
+  drawProfile(R, GEO.Rp, ph);
+  // top strip: expression + colour bar
+  const nm = SEL.shown;
+  const expr = S.quantity === 'energy' ? '|E(x,z,t)|²' : (nm ? `Re{ ${nm[0]}_${nm[1]}(x,z)·e^{jωt} }` : '—');
+  const deg = ((ph * DEG) % 360 + 360) % 360;
+  if (compact) {
+    // split view: mode name + its own β, θ, Z_wave
+    const ev = P.state === 'evanescent', zs = Z.kind === '+j' ? 'j' : Z.kind === '-j' ? '−j' : '';
+    const w = rich(ctx, `${cfg.mode}_${cfg.m}`, R.x + 2, R.y - 8, { color: cfg.mode === 'TE' ? '#5ee0ff' : '#ff9b3d', size: 15, weight: 700 });
+    rich(ctx, `β = ${ev ? '−j' + fx(P.gamma, 3) : fx(P.beta, 3)} rad/mm    θ = ${fx(P.theta, 1)}°    Z_{${cfg.mode}} = ${zs}${fx(Z.mag, 1)} Ω    ${nm ? nm[0] + '_' + nm[1] : '|E|²'}`, R.x + w + 12, R.y - 8, { color: '#c8d6ee', size: 12, weight: 500 });
+  } else rich(ctx, `${expr}     ωt = ${deg.toFixed(0)}°`, R.x + 2, R.y - 10, { color: '#9fb0c8', size: 12 });
+  if (S.view === '2d') {
+    const lut = S.quantity === 'energy' ? LUT_ENERGY : LUT_SIGNED, bw = compact ? 70 : 90, bxx = R.x + R.w - bw - 8, by0 = compact ? R.y - 14 : R.y - 17;
+    const g = ctx.createLinearGradient(bxx, 0, bxx + bw, 0);
+    for (let i = 0; i <= 8; i++) { const c = lut[Math.round(i / 8 * (LUTN - 1))]; g.addColorStop(i / 8, `rgb(${c & 255},${(c >> 8) & 255},${(c >> 16) & 255})`); }
+    ctx.fillStyle = g; ctx.fillRect(bxx, by0, bw, 7);
+    rich(ctx, S.quantity === 'energy' ? '0' : '−', bxx - 6, by0 + 8, { align: 'right', size: 11, color: '#8fa3c2' });
+    rich(ctx, S.quantity === 'energy' ? 'max' : '+', bxx + bw + 6, by0 + 8, { size: 11, color: '#8fa3c2' });
+    // wavelength ruler
+    if (!compact && P.state === 'guided' && P.beta > 0) {
+      const L = TWO_PI / P.beta * GEO.scale, yy = R.y + R.h + 16;
+      if (L > 18 && L < R.w * 0.7) {
+        ctx.strokeStyle = '#8fa3c2'; ctx.lineWidth = 1.2; ctx.beginPath();
+        ctx.moveTo(R.x, yy - 5); ctx.lineTo(R.x, yy + 5); ctx.moveTo(R.x + L, yy - 5); ctx.lineTo(R.x + L, yy + 5); ctx.moveTo(R.x, yy); ctx.lineTo(R.x + L, yy); ctx.stroke();
+        rich(ctx, `λ_g = ${fx(TWO_PI / P.beta, 2)} mm`, R.x + L + 8, yy + 4, { color: '#8fa3c2', size: 11 });
+      }
+    }
+    if (!compact) {
+      arrow(ctx, R.x + R.w - 70, R.y + R.h + 16, R.x + R.w - 6, R.y + R.h + 16, '#8fa3c2', 1.3, 7);
+      rich(ctx, 'z', R.x + R.w - 76, R.y + R.h + 20, { align: 'right', size: 12, color: '#8fa3c2' });
+    }
+  }
+  if (P.state !== 'guided') {
+    const txt = P.state === 'evanescent' ? 'מתחת לקטעון — השדה דועך ואינו מתקדם (evanescent)' : 'האופן אינו מונחה — הדמיה איכותית של דליפה';
+    ctx.font = `600 12px ${FONT}`; const w = ctx.measureText(txt).width + 24, x = R.x + R.w / 2 - w / 2, y = R.y + 8;
+    ctx.fillStyle = 'rgba(40,12,20,.85)'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(x, y, w, 24); ctx.fill(); ctx.stroke();
+    rich(ctx, txt, R.x + R.w / 2, y + 16, { align: 'center', color: '#fecdd3', size: 12, weight: 600 });
+  }
+}
+
+function renderMain() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const bg = ctx.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, '#07101f'); bg.addColorStop(1, '#050a14');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
+  if (!MODELS.length || CW < 50) return;
+  if (S.split && MODELS.length === 2) {
+    const h = CH / 2;
+    MODELS.forEach((md, i) => renderPanel(md, { y: i * h, h }, true));
+    ctx.strokeStyle = 'rgba(120,150,200,.35)'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(CW, h); ctx.stroke(); ctx.setLineDash([]);
+  } else renderPanel(MODELS[0], { y: 0, h: CH }, false);
+  useModel(PRIMARY);
+}
+
+/* =====================================================================
+ *  7. DISPERSION PLOT  (f ~ ω vs β)
+ * ===================================================================== */
+function renderDisp(t) {
+  const c = ctxD; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, DW, DH);
+  if (!DISP || DW < 50) return;
+  const l = 48, r = 12, tp = 14, b = 34, W = DW - l - r, H = DH - tp - b;
+  const X = v => l + v / DISP.bMax * W, Y = f => tp + H - f / DISP.fMax * H;
+  c.fillStyle = '#08111f'; c.fillRect(l, tp, W, H);
+  // grid & ticks
+  const sf = niceStep(DISP.fMax, 5), sb = niceStep(DISP.bMax, 5);
+  c.lineWidth = 1; c.font = `10px ${FONT}`;
+  for (let f = 0; f <= DISP.fMax + 1e-9; f += sf) { c.strokeStyle = '#162540'; c.beginPath(); c.moveTo(l, Y(f)); c.lineTo(l + W, Y(f)); c.stroke(); rich(c, String(+f.toFixed(2)), l - 6, Y(f) + 3, { align: 'right', size: 10 }); }
+  for (let v = 0; v <= DISP.bMax + 1e-9; v += sb) { c.strokeStyle = '#162540'; c.beginPath(); c.moveTo(X(v), tp); c.lineTo(X(v), tp + H); c.stroke(); rich(c, String(+v.toFixed(2)), X(v), tp + H + 13, { align: 'center', size: 10 }); }
+  rich(c, 'β [rad/mm]', l + W / 2, DH - 6, { align: 'center', size: 11, color: '#c8d6ee' });
+  rich(c, 'f = ω/2π [GHz]', l + 4, tp + 11, { size: 11, color: '#c8d6ee' });
+  c.save(); c.beginPath(); c.rect(l, tp, W, H); c.clip();
+  const lightLine = n => [[0, 0], [TWO_PI * DISP.fMax * n / C_MM_GHZ, DISP.fMax]];
+  const line = (pts, color, w, dash) => { c.strokeStyle = color; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); c.stroke(); c.setLineDash([]); };
+  if (cfg.type === 'diel') {
+    const n2e = lightLine(cfg.n2)[1];
+    c.fillStyle = 'rgba(94,224,255,.07)'; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(n2e[0]), Y(DISP.fMax)); c.lineTo(X(DISP.bMax), Y(DISP.fMax)); c.lineTo(X(DISP.bMax), Y(DISP.bMax * C_MM_GHZ / (TWO_PI * cfg.n1))); c.closePath(); c.fill();
+    line(lightLine(cfg.n2), '#94a3b8', 1.4, [6, 4]);
+    line(lightLine(cfg.n1), '#cbd5e1', 1.6);
+    rich(c, 'ω = cβ/n_2', X(n2e[0]) + 5, tp + 24, { size: 10, color: '#94a3b8' });
+    rich(c, 'מונחה', X(n2e[0]) + (X(DISP.bMax) - X(n2e[0])) * 0.45, tp + H * 0.42, { size: 11, color: 'rgba(94,224,255,.7)' });
+  } else {
+    // light line = TEM (only when the plates are identical; a PEC–PMC pair has no TEM)
+    const temOk = !isHybrid(cfg);
+    line(lightLine(cfg.n1), temOk ? '#ffd166' : '#cbd5e1', cfg.mode === 'TEM' ? 3 : 1.6);
+    for (let m = 1; m <= 4; m++) { const fc = plateKx(cfg, m) * C_MM_GHZ / (TWO_PI * cfg.n1); if (fc < DISP.fMax) { line([[0, fc], [DISP.bMax, fc]], 'rgba(160,180,210,.3)', 1, [3, 5]); rich(c, `f_c${m}`, l + W - 4, Y(fc) - 3, { align: 'right', size: 10, color: '#8fa3c2' }); } }
+  }
+  rich(c, cfg.type === 'pec' && !isHybrid(cfg) ? 'TEM: ω = cβ/n_1' : 'ω = cβ/n_1', X(DISP.bMax * 0.55) , Y(DISP.bMax * 0.55 * C_MM_GHZ / (TWO_PI * cfg.n1)) + 16, { size: 10, color: '#cbd5e1' });
+  DISP.curves.forEach(cu => {
+    const sel = cfg.mode !== 'TEM' && cu.m === cfg.m;
+    const tm = cu.mode === 'TM' && S.split && cfg.type === 'diel';   // split view on the slab: TM dashed, TE solid
+    c.globalAlpha = sel ? 1 : (S.split ? 0.6 : 0.55);
+    if (cu.pts.length > 1) {
+      if (sel) { c.shadowColor = MCOL[cu.m - 1]; c.shadowBlur = 10; }
+      line(cu.pts, MCOL[cu.m - 1], sel ? 3 : 1.6, tm ? [7, 4] : null); c.shadowBlur = 0;
+    }
+    c.globalAlpha = 1;
+  });
+  // operating point(s) (+ tangent whose slope is the group velocity)
+  const pulse = 6 + 2.5 * Math.sin(t / 220);
+  const ops = S.split && cfg.type === 'diel' ? MODELS : [PRIMARY];
+  const labels = [];
+  ops.forEach(md => {
+    const Pm = md.P, ev = Pm.state === 'evanescent', pb = ev ? 0 : Pm.beta, tm = ops.length > 1 && md.cfg.mode === 'TM';
+    if (Pm.state === 'guided' && md.vgC > 0) {
+      const slope = md.vgC * C_MM_GHZ / TWO_PI, dB = DISP.bMax * 0.12;
+      line([[pb - dB, S.f - slope * dB], [pb + dB, S.f + slope * dB]], 'rgba(255,255,255,.7)', 1.2, [4, 3]);
+    }
+    const col = ev ? '#fb7185' : tm ? '#ff9b3d' : '#5ee0ff';
+    c.fillStyle = ev ? '#fb7185' : tm ? '#ff9b3d' : '#ffffff'; c.shadowColor = col; c.shadowBlur = 14;
+    c.beginPath(); c.arc(X(pb), Y(S.f), 4.5, 0, TWO_PI); c.fill(); c.shadowBlur = 0;
+    c.strokeStyle = col; c.lineWidth = 1.5; c.beginPath(); c.arc(X(pb), Y(S.f), pulse, 0, TWO_PI); c.stroke();
+    const tag = ops.length > 1 ? md.cfg.mode + ' ' : '';
+    labels.push({ pb, ev, tm, txt: ev ? `f = ${fx(S.f, 1)} < f_c  (β = −jγ)` : `${tag}(β, f) = (${fx(Pm.beta, 3)}, ${fx(S.f, 1)})`, col: tm ? '#ffc58a' : '#fff' });
+  });
+  c.restore();
+  labels.forEach((lb, i) => {
+    c.font = `11px ${FONT}`; const right = X(lb.pb) + 14 + c.measureText(lb.txt).width > l + W;
+    // second label (TM) goes below the point so the two never overlap
+    rich(c, lb.txt, right ? X(lb.pb) - 12 : X(lb.pb) + 12, Y(S.f) + (i ? 20 : -10), { align: right ? 'right' : 'left', size: 11, color: lb.col, weight: 600 });
+  });
+  c.strokeStyle = '#2b4166'; c.strokeRect(l, tp, W, H);
+}
+
+/* =====================================================================
+ *  8. UI WIRING
+ * ===================================================================== */
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 4200);
+}
+const SLIDERS = [['f', 'sf', 'of', v => fx(v, 1) + ' GHz'], ['n1', 'sn1', 'on1', v => fx(v, 2)], ['n2', 'sn2', 'on2', v => fx(v, 2)],
+  ['d', 'sd', 'od', v => fx(v, 1) + ' mm'], ['speed', 'sspd', 'ospd', v => fx(v, 2) + '×']];
+
+function syncUI() {
+  const mark = (id, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
+  mark('segType', S.type); mark('segMode', S.mode); mark('segM', S.m); mark('segView', S.view); mark('segBB', S.bcB); mark('segBT', S.bcT);
+  const diel = S.type === 'diel', tem = S.mode === 'TEM', hyb = S.bcB !== S.bcT;
+  // TEM availability: not in the slab, not for a PEC–PMC pair, not in the TE/TM split view
+  const temReason = diel ? 'diel' : S.split ? 'split' : hyb ? 'hybrid' : null;
+  const temBtn = document.querySelector('#segMode [data-v=TEM]');
+  temBtn.classList.toggle('disabled', !!temReason);
+  temBtn.querySelector('.tip').textContent = TEM_WHY[temReason] || '';
+  document.querySelectorAll('#segM button').forEach(b => { b.disabled = tem; });
+  $('wrapN2').classList.toggle('off', !diel);
+  $('secPlates').style.display = diel ? 'none' : '';
+  $('plateHint').innerHTML = hyb
+    ? `זוג מעורב: ${M('k<sub>x</sub> = (m−½)π/d')} ואין TEM. PEC — ${M('E<sub>tan</sub> = 0')}, PMC — ${M('H<sub>tan</sub> = 0')}.`
+    : `PEC — ${M('E<sub>tan</sub> = 0')} (מתכת מושלמת), PMC — ${M('H<sub>tan</sub> = 0')} (דואלי מגנטי).`;
+  $('btnSplit').classList.toggle('on', S.split); $('btnSplit').setAttribute('aria-pressed', S.split);
+  $('stageWrap').classList.toggle('split', S.split);
+  $('mNote').textContent = tem ? '(0 עבור TEM)' : '';
+  $('modeHint').innerHTML = (diel
+    ? 'לוח דיאלקטרי: רק TE ו־TM. ‎m = 1 הוא האופן הבסיסי (ללא אפסים בליבה, ללא קטעון); m−1 = מספר האפסים בליבה.'
+    : (tem ? 'TEM: בלי קטעון, ‎k<sub>x</sub> = 0, ‎θ = 0°.'
+      : `${hyb ? 'לוחות שונים (PEC–PMC): ‎k<sub>x</sub> = (m−½)π/d.' : 'לוחות זהים: ‎k<sub>x</sub> = mπ/d.'} מתחת ל־f<sub>c</sub> האופן מתפוגג.`))
+    + (S.split ? ' בתצוגת ההשוואה, הבחירה TE / TM קובעת את האופן שמוצג בכרטיס המדדים ובהסבר.' : '');
+  for (const [key, sid, oid, f] of SLIDERS) { $(sid).value = S[key]; $(oid).textContent = f(S[key]); }
+  $('btnPlay').textContent = S.playing ? '⏸ השהה' : '▶ הפעל';
+}
+const TEM_WHY = {
+  diel: 'במוליך דיאלקטרי אין אופן TEM: דרוש β = n₁k₀ בליבה וגם β = n₂k₀ במעטה (התאמת פאזה בגבול), וזה אפשרי רק אם n₁ = n₂. בנוסף אין מוליך שמאפשר שדה רוחבי אחיד שדועך באינסוף.',
+  hybrid: 'בין לוח PEC ללוח PMC אין אופן TEM: שדה אחיד (k_x = 0) אינו יכול לקיים E_tan = 0 על לוח אחד וגם H_tan = 0 על הלוח השני. לכן k_x מקבל ערכים חצי־שלמים (m−½)π/d.',
+  split: 'תצוגת ההשוואה מציגה רק TE ו־TM. כבו אותה כדי לבחור TEM.'
+};
+function enforceIndices(changed) {
+  if (S.type !== 'diel') return;
+  if (S.n1 < S.n2 + 0.01) {
+    if (changed === 'n2') { S.n1 = Math.min(3.5, S.n2 + 0.01); S.n2 = Math.min(S.n2, S.n1 - 0.01); }
+    else { S.n2 = Math.max(1, S.n1 - 0.01); S.n1 = Math.max(S.n1, S.n2 + 0.01); }
+  }
+}
+function changed(key) { enforceIndices(key); syncUI(); recompute(); }
+
+function setMode(md) {
+  if (md === 'TEM') {
+    const reason = S.type === 'diel' ? 'diel' : S.split ? 'split' : S.bcB !== S.bcT ? 'hybrid' : null;
+    if (reason) {
+      const b = document.querySelector('#segMode [data-v=TEM]'); b.classList.add('showtip'); setTimeout(() => b.classList.remove('showtip'), 3500);
+      toast(TEM_WHY[reason]);
+      return;
+    }
+  }
+  S.mode = md; S.m = md === 'TEM' ? 0 : Math.max(1, S.m); changed();
+}
+function setType(t) {
+  S.type = t;
+  if (t === 'diel') {
+    if (S.mode === 'TEM') { S.mode = 'TE'; S.m = 1; toast('עברנו ל־TE: בלוח דיאלקטרי אין TEM.'); }
+    enforceIndices('n1');
+  }
+  changed();
+}
+function setPlate(which, bc) {
+  S[which] = bc;
+  if (S.bcB !== S.bcT && S.mode === 'TEM') { S.mode = 'TE'; S.m = 1; toast('עברנו ל־TE: בין לוח PEC ללוח PMC אין אופן TEM.'); }
+  changed();
+}
+function setSplit(on) {
+  S.split = on;
+  if (on && S.mode === 'TEM') { S.mode = 'TE'; S.m = 1; toast('תצוגת ההשוואה מציגה TE ו־TM בלבד — עברנו ל־TE (m = 1).'); }
+  changed();
+}
+$('segType').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setType(b.dataset.v); });
+$('segBB').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPlate('bcB', b.dataset.v); });
+$('segBT').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPlate('bcT', b.dataset.v); });
+$('btnSplit').addEventListener('click', () => setSplit(!S.split));
+$('segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.v); });
+$('segM').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { S.m = +b.dataset.v; changed(); } });
+$('segView').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; syncUI(); } });
+for (const [key, sid] of SLIDERS) {
+  $(sid).addEventListener('input', e => {
+    S[key] = parseFloat(e.target.value);
+    if (key === 'speed') { $('ospd').textContent = fx(S.speed, 2) + '×'; return; }
+    changed(key);
+  });
+}
+$('selQ').addEventListener('change', e => { S.quantity = e.target.value; recompute(); });
+$('ovProfile').addEventListener('change', e => { S.ov.profile = e.target.checked; });
+$('ovVec').addEventListener('change', e => { S.ov.vec = e.target.checked; });
+$('ovRays').addEventListener('change', e => { S.ov.rays = e.target.checked; });
+$('btnPlay').addEventListener('click', () => { S.playing = !S.playing; syncUI(); });
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !/^(INPUT|SELECT|BUTTON)$/.test(document.activeElement.tagName)) { e.preventDefault(); S.playing = !S.playing; syncUI(); }
+});
+// click / drag on the field to move the fixed-z cut
+let dragging = false;
+function moveCut(e) {
+  const R = GEO.R; if (!R) return;
+  const rc = cv.getBoundingClientRect(), x = e.clientX - rc.left;
+  if (S.view === '2d') S.zcut = clamp((x - R.x) / R.w, 0.02, 0.98);
+  else S.zcut = clamp((x - R.x - 8) / (R.w - R.w * 0.14 - 16), 0.02, 0.98);
+}
+$('stageWrap').addEventListener('pointerdown', e => { dragging = true; e.currentTarget.setPointerCapture(e.pointerId); moveCut(e); });
+$('stageWrap').addEventListener('pointermove', e => { if (dragging) moveCut(e); });
+$('stageWrap').addEventListener('pointerup', () => { dragging = false; });
+
+/* =====================================================================
+ *  9. MAIN LOOP
+ * ===================================================================== */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (S.playing) S.phase += dt * S.speed * TWO_PI * 0.35;   // 0.35 cycles/s at 1×
+  renderMain();
+  renderDisp(now);
+  requestAnimationFrame(frame);
+}
+resize(); syncUI(); recompute();
+requestAnimationFrame(frame);
+window.__sim = { S, get P() { return P; }, get MODELS() { return MODELS; }, recompute, syncUI };   // handy for debugging in the console
+})();
+</script>
+</body>
+</html>
